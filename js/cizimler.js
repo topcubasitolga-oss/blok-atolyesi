@@ -4,8 +4,8 @@
 window.CIZIM={
  karakterler:{
   "pars":{"ad": "Pars", "not": "Anadolu parsı, yol arkadaşın", "serit": 17},
-  "kedi":{"ad": "Kedi", "not": "Gri tekir, hızlı koşar", "serit": 17, "r": 24},
-  "fare":{"ad": "Fare", "not": "Peynir sever", "serit": 17, "r": 24},
+  "kedi":{"ad": "Kedi", "not": "Gri tekir, hızlı koşar", "serit": 17, "r": 15},
+  "fare":{"ad": "Fare", "not": "Peynir sever", "serit": 17, "r": 15},
   "robot":{"ad": "Çark", "not": "Göğsü ekranlı robot", "serit": 17},
   "blok":{"ad": "Tıkır", "not": "Kod bloklarından yapılmış", "serit": 17},
   "ucar":{"ad": "Uçar", "not": "Gezgin sıcak hava balonu", "serit": 17},
