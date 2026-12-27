@@ -63,6 +63,7 @@ async function yap(b,id,t){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0)||
  case'g_gizlen':case'g_gorun':s.gor=b.type==='g_gorun';ciz(id);if(s.gor)degmeBak(id);await sn(120,t);return;
  case'g_sahne':case'g_sonraki':{const l=P.sahneler,y=b.type==='g_sahne'?f.F:l[(l.indexOf(M.sahne)+1)%l.length];M.sahne=y;UYG.sahneGoster(y);olay('o_sahne',q=>q.fields.F===y);return sn(120,t)}
  case's_ses':return sn((SES[f.F]||SES.zil)(),t);
+ case's_kayit':{const u=window.KAYIT?.cal(f.K);if(!u){UYG.bildir('Önce sesini kaydet: sahnenin altındaki mikrofona bas.');return sn(100,t)}return sn(u,t)}
  case'k_bekle':return sn(kis(+deg(b,'N',id,0),0,60)*1000,t);
  case'k_tekrar':{const n=kis(N(),0,999);for(let i=0;i<n;i++){await dizi(b.inputs?.DO?.block,id,t);await sn(12,t)}return}
  case'k_surekli':for(;;){await dizi(b.inputs?.DO?.block,id,t);await sn(30,t)}

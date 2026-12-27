@@ -12,6 +12,8 @@ Açılışta üç seçenek çıkar:
 - Yolculuğa çık: Türkiye'nin tarihi yerlerinde 8 bölüm, 43 görev.
 - Serbest çalış: boş kod sayfası ve boş sahne.
 - Hazır listeler: 65 karakter ve eşya, 26 sahne. Listeler gruplara ayrılmıştır.
+- Sesli anlatım: görev yönergelerini ve blokları Piko sesi okur. "Kendiliğinden oku" kutusuyla kapatılır.
+- Ses kaydı: mikrofonla en çok 10 saniyelik kayıt, Ses bölümündeki bloktan çalınır. Kayıtlar yalnızca bu cihazda durur.
 - Karakter silme: karaktere uzun bas, çıkan çarpıya dokun. Geri al düğmesi onu geri getirir.
 Pars'ın Oyun Şenliği: her yıldız bir çini eder, her biten oyun şenlikte bir çadır açar. 19 rozet vardır.
   Basamaklar: Çırak, Kalfa (3 oyun), Usta (7 oyun). Usta olan çocuk yazdırılabilir belgesini ve gizli oyunu alır.

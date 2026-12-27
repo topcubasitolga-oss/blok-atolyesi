@@ -10,6 +10,7 @@ const SAY=[['puan','puan'],['can','can'],['tur','tur'],['süre','sure']];
 const HIZ=[['yavaş','3'],['orta','6'],['hızlı','10']],TUS=[['sağ ok','sag'],['sol ok','sol'],['yukarı ok','yukari'],['aşağı ok','asagi'],['boşluk','bosluk']],hedefler=()=>[['parmağım','parmak'],...digerleri().filter(x=>x[1]!=='yok')];
 const sahneler=()=>{const s=(window.P?.sahneler||[]).map(k=>[CIZIM.sahneAd(k),k]);return s.length?s:[['sahne','beyaz']]};
 const siniflar=()=>{const s=(window.P?.zeka.siniflar||[]).map(c=>[c.ad||'adsız',c.id]);return s.length?s:[['öğretilmedi','yok']]};
+const kayitlar=()=>{const s=(window.P?.kayit||[]).map(k=>[k.ad,k.id]);return s.length?s:[['kayıt yok','yok']]};
 const digerleri=()=>{const s=(window.P?.karakterler||[]).filter(k=>k.id!==window.P.secili).map(k=>[k.ad,k.id]);return s.length?s:[['kimse','yok']]};
 const n=(v,a=0,b=999)=>({t:'num',v,a,b}),yz=v=>({t:'yazi',v}),sec=o=>({t:'sec',o}),kosul={t:'kosul'};
 const B={
@@ -44,6 +45,7 @@ const B={
  g_sonraki:{k:'gorunum',lv:1,m:'sonraki sahneye geç',i:'sahne',kisa:'sonraki sahne'},
  s_ses:{k:'ses',lv:1,m:'{F} çal',i:'nota',a:{F:sec(SES)},kisa:'çal'},
  s_seslendir:{k:'ses',lv:1,m:'{S} seslendir',i:'hoparlor',a:{S:yz('Merhaba!')},kisa:'seslendir'},
+ s_kayit:{k:'ses',lv:1,m:'{K} kaydını çal',i:'mikrofon',a:{K:sec(kayitlar)},kisa:'sesim'},
  k_bekle:{k:'kontrol',lv:1,m:'{N} saniye bekle',i:'bekle',a:{N:{...n(1,0,60),h:[.1,.2,.5,1,2]}},kisa:'bekle'},
  k_tekrar:{k:'kontrol',lv:1,m:'{N} kez tekrarla',i:'tekrar',a:{N:n(3,0,99)},ic:['DO'],kisa:'tekrarla'},
  k_surekli:{k:'kontrol',lv:1,m:'hep tekrarla',i:'sonsuz',ic:['DO'],son:1,kisa:'hep tekrarla'},
@@ -78,6 +80,7 @@ const I={
  buyu:c('M28 8h12v12M40 8L27 21M20 40H8V28M8 40l13-13'),kucul:c('M27 9v12h12M27 21L41 7M21 39V27H9M21 27L7 41'),
  gizle:c('M5 24q19-24 38 0-19 24-38 0zM8 41L40 7'),goster:c('M5 24q19-24 38 0-19 24-38 0z')+'<circle cx="24" cy="24" r="6" fill="#fff"/>',sahne:c('M6 9h36v30H6zM7 35l11-13 9 9 6-6 8 9')+'<circle cx="32" cy="18" r="3.5" fill="#fff"/>',
  nota:c('M18 36V11l20-4v25')+'<circle cx="13" cy="36" r="6" fill="#fff"/><circle cx="33" cy="32" r="6" fill="#fff"/>',hoparlor:f('M6 18h9l12-10v32L15 30H6z')+c('M33 17q5 7 0 14M39 11q9 13 0 26'),
+ mikrofon:c('M12 22q0 14 12 14t12-14M24 36v7M16 43h16')+'<rect x="17" y="4" width="14" height="25" rx="7" fill="#fff"/>',
  bekle:c('M13 7h22M13 41h22M15 7q0 11 9 17-9 6-9 17M33 7q0 11-9 17 9 6 9 17'),tekrar:c('M9 22q2-12 15-12h13M31 4l7 6-7 6M39 26q-2 12-15 12H11M17 44l-7-6 7-6'),
  sonsuz:c('M24 24q-7-10-13-10a10 10 0 0 0 0 20q6 0 13-10t13-10a10 10 0 0 1 0 20q-6 0-13-10'),gonder:c('M6 22L42 7 29 41l-7-14zM22 27L41 8'),
  eger:c('M24 43V27M24 27Q12 24 12 8M24 27q12-3 12-19M6 14l6-7 6 7M30 14l6-7 6 7'),dur:f('M12 12h24v24H12z'),goz:c('M4 24q20-24 40 0-20 24-40 0z')+'<circle cx="24" cy="24" r="7" fill="#fff"/>'+c('M24 5V2M9 9L7 6M39 9l2-3','stroke-width="4"'),
