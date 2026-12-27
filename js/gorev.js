@@ -77,7 +77,7 @@ const saglandi=(s,i)=>{const v=(()=>{switch(s.t){
  case'sayac':return MOTOR.sayac[s.s]===s.n;case'soz':return sozler.includes(s.s);case'ogret':return ogrendi}})();
  if(v&&['sayac','dur','enaz','vardi'].includes(s.t)&&log.length)mandal[i]=true;return v||(['sayac','enaz','vardi'].includes(s.t)&&mandal[i])};
 let bakZ=0;
-function hedefler(){const u=$('#gh');if(!u||!A)return;u.innerHTML=A.t.sart.map((s,i)=>`<li class="${saglandi(s,i)?'ok':''}"><i></i>${kac(s.m)}</li>`).join('')}
+function hedefler(){const u=$('#gh');if(!u||!A)return;UYG.panelYaz(A.t.sart.filter((s,i)=>saglandi(s,i)).length,A.demo?0:A.t.sart.length);u.innerHTML=A.t.sart.map((s,i)=>`<li class="${saglandi(s,i)?'ok':''}"><i></i>${kac(s.m)}</li>`).join('')}
 /* oyunlarda bloklar saniyede çok kez çalışır; hedefler o yüzden seyrek denetlenir */
 function bak(){if(A?.oyun){if(!bakZ&&!A.demo)bakZ=setTimeout(()=>{bakZ=0;bak2()},90);return}bak2()}
 function bak2(){if(!A||bitis||A.oldu)return;hedefler();const calis=log.length&&A.t.sart.every(saglandi);if(calis){const ben=A;bitis=setTimeout(()=>{bitis=0;if(A===ben)ben.oyun?oyunOldu():kazandi()},700*MOTOR.hiz+20)}}
@@ -115,7 +115,7 @@ function yardimBasla(){elDur();if(A?.t.elim&&!bitti(A.b,A.g))elZ=setTimeout(()=>
 function balon(m,r){$('#ipu')?.remove();const e=document.createElement('div');e.id='ipu';e.setAttribute('role','status');e.textContent=m;document.body.append(e);const w=e.offsetWidth,h=e.offsetHeight;e.style.left=Math.max(8,Math.min(innerWidth-w-8,r?r.left:innerWidth/2-w/2))+'px';e.style.top=Math.max(8,r?(r.bottom+h+16<innerHeight?r.bottom+12:r.top-h-12):90)+'px'}
 function yardim(istek){elDur();if(!A||$('#kart')&&!$('#kart').hidden||$('#harita')&&!$('#harita').hidden)return;if(istek)A.yardim=true;if($('#duz').hidden)UYG.gorunum('duz');const s=siradaki();
  if(!s){if(A.t.serbestZ&&!ogrendi)return balon('Blokların hazır. Şimdi Yapay zekâ bölümünde iki şey öğret.',$('[data-gor=zek]').getBoundingClientRect());if(A.oyun&&A.t.olay&&MOTOR.calisiyor)return balon(A.t.dene,$('#sahne').getBoundingClientRect());if(A.oyun&&A.t.olay==='dokun'&&!Object.values(A.coz).flat().some(s=>s[0].type==='o_basla'))return balon(A.t.dene,$('#kr-k1').getBoundingClientRect());if(!A.oyun&&A.t.olay&&A.t.olay!=='dokun')return balon(A.t.bekle,$('[data-gor=zek]').getBoundingClientRect());if(!A.oyun&&A.t.olay==='dokun')return balon(A.t.bekle,$('#kr-k1').getBoundingClientRect());$('#bBasla').classList.add('isaret');return balon('Blokların hazır. Şimdi Başla’ya bas.'+(A.oyun&&A.t.dene?' '+A.t.dene:''),$('#bBasla').getBoundingClientRect())}
- if(s.k!==P.secili){const e=$(`#karSerit [data-k="${s.k}"]`);e.classList.add('isaret');return balon(`Önce ${P.karakterler.find(q=>q.id===s.k).ad} karakterini seç.`,e.getBoundingClientRect())}
+ if(s.k!==P.secili){const e=[...document.querySelectorAll(`#mini [data-k="${s.k}"],#karSerit [data-k="${s.k}"]`)].find(q=>q.offsetWidth)||$('#sahne');e.classList.add('isaret');return balon(`Önce ${P.karakterler.find(q=>q.id===s.k).ad} karakterini seç.`,e.getBoundingClientRect())}
  if(s.id&&!s.tip){const e=dugum(s.id);e?.classList.add('isaret');return balon(s.m,e?.getBoundingClientRect())}
  /* paletteki bloğu bul */
  let kay;if(s.tasi)kay=dugum(s.tasi);else if(UYG.ed[0]){const e=UYG.ed[0];e.kat=TANIM[s.tip].k;e.paletCiz();kay=e.el.querySelector(`[data-yeni="${s.tip}"]`)}
@@ -134,7 +134,7 @@ const G=window.GOREV={aktif:false,ev,harita,ac,I,yaz,ad,perde,acikMi,get A(){ret
   if(e.t==='kaya'&&dx<56&&dy<60){MOTOR.durdur();log=[];UYG.bildir('Kayaya çarptın! Önce yukarı çıkıp üstünden geç.');setTimeout(()=>MOTOR.hazirla(),900)}})},
  degisti(){if(!A||A.demo)return;if(A.bl.serbest)I.kendi={kar:P.karakterler.map(({ws,duzenle,...k})=>k),sahne:P.sahne,sahneler:P.sahneler,res:Object.fromEntries(Object.entries(RES).filter(([k])=>P.sahneler.includes(k)||P.karakterler.some(q=>q.kar===k))),...(P.kayit&&{kayit:P.kayit})};if(A.hata)A.duz=true;if(A.oldu){A.oldu=false;panel()}I.kod[ad(A.b,A.g)]=Object.fromEntries(P.karakterler.map(k=>[k.id,k.ws]));yaz();hedefler();if($('#ipu')||A.t.elim&&!bitti(A.b,A.g)){elDur();elZ=setTimeout(()=>yardim(false),650)}}
 };
-function cik(){elDur();ANLAT.dur();document.body.classList.remove('kendi');A=null;G.aktif=false;clearTimeout(uzunZ);BLOK.izin=null;document.body.classList.remove('gorevde','zekali','demo');$('#sahne').querySelectorAll('.esya,.nok').forEach(e=>e.remove());UYG.serbest()}
-$('#bBasla').addEventListener('click',()=>{elDur();ANLAT.dur()},true);$('#karSerit').addEventListener('click',()=>{if(A&&($('#ipu')||A.t.elim)){elDur();elZ=setTimeout(()=>yardim(false),500)}});
+function cik(){elDur();ANLAT.dur();document.body.classList.remove('kendi');A=null;G.aktif=false;clearTimeout(uzunZ);BLOK.izin=null;document.body.classList.remove('gorevde','zekali','demo');$('#sahne').querySelectorAll('.esya,.nok').forEach(e=>e.remove());UYG.panelYaz();UYG.serbest()}
+$('#bBasla').addEventListener('click',()=>{elDur();ANLAT.dur()},true);for(const s of['#karSerit','#mini'])$(s).addEventListener('click',()=>{if(A&&($('#ipu')||A.t.elim)){elDur();elZ=setTimeout(()=>yardim(false),500)}});
 $('#sekme').addEventListener('click',()=>elDur());$('#bYol').onclick=()=>harita(A?(A.oyun?1:0):hTur);$('#bEv').onclick=()=>ev();addEventListener('resize',()=>elDur());
 })();
