@@ -42,8 +42,10 @@ window.CIZIM={
   "pist":{"ad": "Yarış pisti", "alan": [215, 318]},
   "gokyuzu":{"ad": "Gökyüzü"},
   "akvaryum":{"ad": "Deniz altı"},
-  "mutfak":{"ad": "Mutfak", "alan": [205, 322]}
+  "mutfak":{"ad": "Mutfak", "alan": [205, 322]},
+  "senlik":{"ad": "Oyun şenliği", "gizli": 1}
  },
- kar(id,kos=0){const k=this.karakterler[id];if(k)return `<svg viewBox="0 0 200 212" class="kar ${k.nesne?'nes':'srt'}" aria-hidden="true"><svg x="-20" y="-24" width="240" height="260" viewBox="0 0 240 260"><g class="kareler" style="--k:${kos}"><image href="img/${id}_serit.webp" width="${240*k.serit}" height="260" preserveAspectRatio="none"/></g></svg></svg>`;return `<svg viewBox="0 0 200 212" class="kar" aria-hidden="true">${['_k',''].map(e=>`<image href="img/${id}_govde${e}.webp" x="-20" y="-24" width="240" height="260"/>`).join('')}</svg>`},
+ kiyafet:'',
+ kar(id,kos=0,kiy=this.kiyafet){const k=this.karakterler[id],r=id==='pars'&&kiy?'pars_'+kiy:id;if(k)return `<svg viewBox="0 0 200 212" class="kar ${k.nesne?'nes':'srt'}" aria-hidden="true"><svg x="-20" y="-24" width="240" height="260" viewBox="0 0 240 260"><g class="kareler" style="--k:${kos}"><image href="img/${r}_serit.webp" width="${240*k.serit}" height="260" preserveAspectRatio="none"/></g></svg></svg>`;return `<svg viewBox="0 0 200 212" class="kar" aria-hidden="true">${['_k',''].map(e=>`<image href="img/${id}_govde${e}.webp" x="-20" y="-24" width="240" height="260"/>`).join('')}</svg>`},
  sahne:id=>`img/${id}.webp`
 };

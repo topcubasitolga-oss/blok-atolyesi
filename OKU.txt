@@ -11,6 +11,8 @@ Açılışta üç seçenek çıkar:
   ne yapacağız, nasıl çalışır, ipucu, nereye koyacağım, kodu göster.
 - Yolculuğa çık: Türkiye'nin tarihi yerlerinde 8 bölüm, 43 görev.
 - Serbest çalış: boş kod sayfası ve boş sahne.
+Pars'ın Oyun Şenliği: her yıldız bir çini eder, her biten oyun şenlikte bir çadır açar. 19 rozet vardır.
+  Basamaklar: Çırak, Kalfa (3 oyun), Usta (7 oyun). Usta olan çocuk yazdırılabilir belgesini ve gizli oyunu alır.
 Öğretmen isterse görev listesinden "Bütün bölümler açık" kutusunu işaretler.
 
 Kurulum ve internet gerekmez. Projeler o tarayıcıda saklanır.

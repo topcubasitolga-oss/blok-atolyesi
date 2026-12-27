@@ -35,7 +35,7 @@ const ac=({tur,ad='',kaynak,bitti})=>{
 window.CIZER={ac};
 /* çizilen resimleri de tanı */
 const K=CIZIM.kar.bind(CIZIM),S=CIZIM.sahne;CIZIM.sahneler={beyaz:{ad:'Boş sahne'},...CIZIM.sahneler};
-CIZIM.kar=(id,kos)=>RES[id]?`<svg viewBox="0 0 200 212" class="kar" aria-hidden="true"><g class="govde">${RES[id].kon?`<image href="${RES[id].kon}" width="200" height="212"/>`:""}<image href="${RES[id].veri}" width="200" height="212"/></g></svg>`:CIZIM.karakterler[id]||CIZIM.esya[id]?K(id,kos):'';
+CIZIM.kar=(id,kos,kiy)=>RES[id]?`<svg viewBox="0 0 200 212" class="kar" aria-hidden="true"><g class="govde">${RES[id].kon?`<image href="${RES[id].kon}" width="200" height="212"/>`:""}<image href="${RES[id].veri}" width="200" height="212"/></g></svg>`:CIZIM.karakterler[id]||CIZIM.esya[id]?K(id,kos,kiy):'';
 CIZIM.sahne=id=>RES[id]?RES[id].veri:id==='beyaz'||!CIZIM.sahneler[id]?"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='3'%3E%3Cpath d='M0 0h4v3H0z' fill='white'/%3E%3C/svg%3E":S(id);
 CIZIM.sahneAd=id=>RES[id]?.ad||CIZIM.sahneler[id]?.ad||'sahne';CIZIM.karAd=id=>RES[id]?.ad||CIZIM.karakterler[id]?.ad;
 CIZIM.karKaynak=id=>RES[id]?[RES[id].veri]:[{src:`img/${id}_govde.webp`,kutu:[-20,-24,240,260]}];
