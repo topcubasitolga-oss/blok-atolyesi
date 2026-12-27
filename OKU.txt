@@ -1,0 +1,19 @@
+BLOK ATÖLYESİ (çalışma adı) - deneme sürümü
+
+İnternetsiz kullanım (akıllı tahta ya da bilgisayar):
+1. Bu klasörün tamamını USB bellekten tahtanın masaüstüne kopyalayın.
+2. index.html dosyasını Chrome ya da başka bir tarayıcıyla açın.
+3. Sağ üstten "Tahta modu" düğmesine basın.
+
+Açılışta üç seçenek çıkar:
+- Oyun yap: hiç bilmeyenler buradan başlar. 8 oyun, küçük adımlarla kurulur (araba yarışı, yürüyen Pars,
+  balon patlatma, akvaryum, köpek balığı, kedi ile fare, engel koşusu, kendi oyunun). Her adımda sırayla:
+  ne yapacağız, nasıl çalışır, ipucu, nereye koyacağım, kodu göster.
+- Yolculuğa çık: Türkiye'nin tarihi yerlerinde 8 bölüm, 43 görev.
+- Serbest çalış: boş kod sayfası ve boş sahne.
+Öğretmen isterse görev listesinden "Bütün bölümler açık" kutusunu işaretler.
+
+Kurulum ve internet gerekmez. Projeler o tarayıcıda saklanır.
+Başka cihaza taşımak için Projeler > Dosyaya kaydet.
+
+Kullanılan açık kaynak: Blockly (Apache 2.0), Nunito yazı tipi (SIL OFL 1.1).
