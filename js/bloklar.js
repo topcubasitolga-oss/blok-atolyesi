@@ -3,10 +3,13 @@
 (function(){
 const KAT={
  olay:{ad:'Olaylar',r:'#e09a0b'},hareket:{ad:'Hareket',r:'#2563c9'},gorunum:{ad:'Görünüm',r:'#8b45b5'},ses:{ad:'Ses',r:'#cf3f7c'},
- kontrol:{ad:'Kontrol',r:'#e06a26'},zeka:{ad:'Yapay zekâ',r:'#0b8f86'},mantik:{ad:'Mantık',r:'#448a35'},sayac:{ad:'Sayaçlar',r:'#a8452f'}};
-const RENK=[['kırmızı','kirmizi'],['sarı','sari'],['mavi','mavi']];
+ kontrol:{ad:'Kontrol',r:'#e06a26'},zeka:{ad:'Yapay zekâ',r:'#0b8f86'},algi:{ad:'Algılama',r:'#1286ad'},mantik:{ad:'Mantık',r:'#448a35'},sayac:{ad:'Değişkenler',r:'#a8452f'},liste:{ad:'Listeler',r:'#9a6a12'},islev:{ad:'Fonksiyonlar',r:'#c2336b'},kalem:{ad:'Kalem',r:'#0e8f62'}};
+const RENK=[['kırmızı','kirmizi'],['sarı','sari'],['mavi','mavi'],['yeşil','yesil'],['mor','mor'],['turuncu','turuncu']];
 const SES=[['davul','davul'],['zil','zil'],['bağlama','baglama'],['kaval','kaval'],['alkış','alkis'],['hop','hop'],['korna','korna'],['pat','pat'],['ham','ham']];
-const SAY=[['puan','puan'],['can','can'],['tur','tur'],['süre','sure']];
+const SABIT=[['puan','puan'],['can','can'],['tur','tur'],['süre','sure']],SAY=()=>[...SABIT,...(window.P?.degisken||[]).filter(d=>!d.kar||d.kar===window.P.secili).map(d=>[d.ad,d.id])];
+const LIS=()=>{const s=(window.P?.liste||[]).map(d=>[d.ad,d.id]);return s.length?s:[['liste yok','yok']]},ISL=()=>{const s=(window.P?.islev||[]).map(d=>[d.ad,d.id]);return s.length?s:[['fonksiyon yok','yok']]};
+const NOTA=[['do','262'],['re','294'],['mi','330'],['fa','349'],['sol','392'],['la','440'],['si','494'],['ince do','523']],KRENK=[['kırmızı','e03a2f'],['turuncu','f0742b'],['sarı','f5b301'],['yeşil','2f9a45'],['mavi','2563c9'],['mor','7b46b5'],['pembe','e86aa6'],['siyah','1d2433'],['beyaz','ffffff']];
+const ikizler=()=>[['kendimin','ben'],...digerleri().filter(x=>x[1]!=='yok')];
 const HIZ=[['yavaş','3'],['orta','6'],['hızlı','10']],TUS=[['sağ ok','sag'],['sol ok','sol'],['yukarı ok','yukari'],['aşağı ok','asagi'],['boşluk','bosluk']],hedefler=()=>[['parmağım','parmak'],...digerleri().filter(x=>x[1]!=='yok')];
 const sahneler=()=>{const s=(window.P?.sahneler||[]).map(k=>[CIZIM.sahneAd(k),k]);return s.length?s:[['sahne','beyaz']]};
 const siniflar=()=>{const s=(window.P?.zeka.siniflar||[]).map(c=>[c.ad||'adsız',c.id]);return s.length?s:[['öğretilmedi','yok']]};
@@ -31,11 +34,23 @@ const B={
  h_rast:{k:'hareket',lv:1,m:'rastgele bir yere git',i:'zar',kisa:'rastgele yer'},
  h_yonel:{k:'hareket',lv:1,m:'şuna dön: {K}',i:'yonel',a:{K:sec(hedefler)},kisa:'ona doğru dön'},
  h_don:{k:'hareket',lv:2,m:'{N} derece dön',i:'don',a:{N:n(90,-360,360)},kisa:'dön'},
+ h_kay:{k:'hareket',lv:3,m:'{N} saniyede yatay {X} dikey {Y} noktasına süzül',i:'yer',a:{N:n(1,0,30),X:n(240,0,480),Y:n(180,0,360)},kisa:'süzül'},
+ h_git:{k:'hareket',lv:2,m:'{K} yerine git',i:'yer',a:{K:sec(hedefler)},kisa:'yerine git'},
+ h_kaygit:{k:'hareket',lv:3,m:'{N} saniyede {K} yerine süzül',i:'yer',a:{N:n(1,0,30),K:sec(hedefler)},kisa:'süzül'},
+ h_stil:{k:'hareket',lv:3,m:'dönüşüm {F} olsun',i:'don',a:{F:sec([['sağa sola','yan'],['her yöne','tam'],['hiç dönmesin','yok']])},kisa:'dönüş biçimi'},
  h_yer:{k:'hareket',lv:3,m:'yatay {X} dikey {Y} noktasına git',i:'yer',a:{X:n(240,0,480),Y:n(260,0,360)},kisa:'noktaya git'},
  h_eve:{k:'hareket',lv:1,m:'ilk yerine dön',i:'ev',kisa:'yerine dön'},
+ h_yon:{k:'hareket',lv:3,m:'{N} derece yönüne bak',i:'don',a:{N:n(0,-360,360)},kisa:'yöne bak'},
+ h_xyap:{k:'hareket',lv:3,m:'yatay yerimi {N} yap',i:'yer',a:{N:n(240,0,480)},kisa:'yatay yap'},
+ h_xart:{k:'hareket',lv:3,m:'yatay yerimi {N} artır',i:'sag',a:{N:n(10,-480,480)},kisa:'yatay artır'},
+ h_yyap:{k:'hareket',lv:3,m:'dikey yerimi {N} yap',i:'yer',a:{N:n(180,0,360)},kisa:'dikey yap'},
+ h_yart:{k:'hareket',lv:3,m:'dikey yerimi {N} artır',i:'asagi',a:{N:n(10,-360,360)},kisa:'dikey artır'},
+ h_x:{k:'hareket',lv:3,m:'yatay yerim',c:'sayi'},h_y:{k:'hareket',lv:3,m:'dikey yerim',c:'sayi'},h_b:{k:'hareket',lv:3,m:'yönüm',c:'sayi'},
  g_soyle:{k:'gorunum',lv:1,m:'{S} de',i:'soyle',a:{S:yz('Merhaba!')},kisa:'de'},
  g_kostum:{k:'gorunum',lv:1,m:'sonraki kostüme geç',i:'kostum',kisa:'sonraki kostüm'},
  g_kostumyap:{k:'gorunum',lv:1,m:'{N} numaralı kostümü giy',i:'kostum',a:{N:n(1,1,8)},kisa:'kostüm giy'},
+ g_sureli:{k:'gorunum',lv:2,m:'{N} saniye boyunca {S} de',i:'soyle',a:{N:n(2,0,30),S:yz('Merhaba!')},kisa:'süreli de'},
+ g_dusun:{k:'gorunum',lv:2,m:'{S} diye düşün',i:'soyle',a:{S:yz('Acaba?')},kisa:'düşün'},
  g_dans:{k:'gorunum',lv:1,m:'dans et',i:'dans',kisa:'dans et'},
  g_buyu:{k:'gorunum',lv:1,m:'büyü',i:'buyu',kisa:'büyü'},
  g_kucul:{k:'gorunum',lv:1,m:'küçül',i:'kucul',kisa:'küçül'},
@@ -43,30 +58,87 @@ const B={
  g_gorun:{k:'gorunum',lv:1,m:'görün',i:'goster',kisa:'görün'},
  g_sahne:{k:'gorunum',lv:2,m:'sahneyi {F} yap',i:'sahne',a:{F:sec(sahneler)},kisa:'sahne'},
  g_sonraki:{k:'gorunum',lv:1,m:'sonraki sahneye geç',i:'sahne',kisa:'sonraki sahne'},
+ g_boyyap:{k:'gorunum',lv:2,m:'boyumu yüzde {N} yap',i:'buyu',a:{N:n(100,10,300)},kisa:'boy yap'},
+ g_boyart:{k:'gorunum',lv:3,m:'boyumu {N} artır',i:'buyu',a:{N:n(10,-300,300)},kisa:'boy artır'},
+ g_renk:{k:'gorunum',lv:2,m:'rengimi {N} değiştir',i:'kostum',a:{N:n(25,-360,360)},kisa:'renk değiştir'},
+ g_saydam:{k:'gorunum',lv:3,m:'saydamlığımı yüzde {N} yap',i:'gizle',a:{N:n(50,0,100)},kisa:'saydamlık'},
+ g_etkisil:{k:'gorunum',lv:2,m:'renk ve saydamlığı temizle',i:'goster',kisa:'etki temizle'},
+ g_one:{k:'gorunum',lv:3,m:'en öne gel',i:'goster',kisa:'öne gel'},
+ g_arka:{k:'gorunum',lv:3,m:'en arkaya git',i:'gizle',kisa:'arkaya git'},
+ g_boy:{k:'gorunum',lv:3,m:'boyum',c:'sayi'},g_kosno:{k:'gorunum',lv:3,m:'kostüm numaram',c:'sayi'},g_sahad:{k:'gorunum',lv:3,m:'sahnenin adı',c:'yazi'},
  s_ses:{k:'ses',lv:1,m:'{F} çal',i:'nota',a:{F:sec(SES)},kisa:'çal'},
  s_seslendir:{k:'ses',lv:1,m:'{S} seslendir',i:'hoparlor',a:{S:yz('Merhaba!')},kisa:'seslendir'},
  s_kayit:{k:'ses',lv:1,m:'{K} kaydını çal',i:'mikrofon',a:{K:sec(kayitlar)},kisa:'sesim'},
+ s_nota:{k:'ses',lv:2,m:'{F} notasını {N} vuruş çal',i:'nota',a:{F:sec(NOTA),N:n(1,.1,8)},kisa:'nota'},
+ s_ince:{k:'ses',lv:3,m:'sesi {F} yap',i:'nota',a:{F:sec([['ince','ince'],['normal','normal'],['kalın','kalin']])},kisa:'ses inceliği'},
+ s_duzey:{k:'ses',lv:3,m:'ses düzeyini yüzde {N} yap',i:'hoparlor',a:{N:n(100,0,100)},kisa:'ses düzeyi'},
  k_bekle:{k:'kontrol',lv:1,m:'{N} saniye bekle',i:'bekle',a:{N:{...n(1,0,60),h:[.1,.2,.5,1,2]}},kisa:'bekle'},
  k_tekrar:{k:'kontrol',lv:1,m:'{N} kez tekrarla',i:'tekrar',a:{N:n(3,0,99)},ic:['DO'],kisa:'tekrarla'},
  k_surekli:{k:'kontrol',lv:1,m:'hep tekrarla',i:'sonsuz',ic:['DO'],son:1,kisa:'hep tekrarla'},
  k_haber:{k:'kontrol',lv:1,m:'{R} haber gönder',i:'gonder',a:{R:sec(RENK)},kisa:'haber gönder'},
  k_eger:{k:'kontrol',lv:3,m:'eğer {C} ise',i:'eger',a:{C:kosul},ic:['DO'],kisa:'eğer'},
  k_egerdegil:{k:'kontrol',lv:3,m:'eğer {C} ise',i:'eger',a:{C:kosul},ic:['DO','EL'],ara:'değilse',kisa:'eğer / değilse'},
+ k_kadar:{k:'kontrol',lv:3,m:'{C} olana kadar tekrarla',i:'tekrar',a:{C:kosul},ic:['DO'],kisa:'olana kadar'},
+ k_olunca:{k:'kontrol',lv:3,m:'{C} olana kadar bekle',i:'bekle',a:{C:kosul},kisa:'olunca'},
+ k_haberbekle:{k:'kontrol',lv:2,m:'{R} haber gönder ve bitmesini bekle',i:'gonder',a:{R:sec(RENK)},kisa:'haber ve bekle'},
+ k_durbu:{k:'kontrol',lv:3,m:'bu kodu durdur',i:'dur',son:1,kisa:'bu kodu durdur'},
+ k_durobur:{k:'kontrol',lv:3,m:'bu karakterin öteki kodlarını durdur',i:'dur',kisa:'ötekileri durdur'},
+ o_klon:{k:'kontrol',lv:3,m:'ikiz olarak doğunca',hat:1,i:'dans',kisa:'ikiz doğunca'},
+ k_klon:{k:'kontrol',lv:3,m:'{K} ikizini oluştur',i:'dans',a:{K:sec(ikizler)},kisa:'ikiz oluştur'},
+ k_klonsil:{k:'kontrol',lv:3,m:'bu ikizi sil',i:'gizle',son:1,kisa:'ikizi sil'},
  k_dur:{k:'kontrol',lv:3,m:'her şeyi durdur',i:'dur',son:1,kisa:'durdur'},
  z_gorunce:{k:'zeka',lv:1,m:'yapay zekâ {Z} görünce',hat:1,i:'goz',a:{Z:sec(siniflar)},kisa:'görünce'},
  z_tanimayinca:{k:'zeka',lv:1,m:'yapay zekâ tanıyamayınca',hat:1,i:'soru',kisa:'tanıyamayınca'},
  z_gordumu:{k:'zeka',lv:3,m:'son gördüğün {Z} mı?',i:'goz',a:{Z:sec(siniflar)},c:'kosul'},
  z_eminlik:{k:'zeka',lv:3,m:'ne kadar emin (%)',i:'goz',c:'sayi'},
  z_adi:{k:'zeka',lv:3,m:'son gördüğünün adı',i:'goz',c:'yazi'},
- m_kiyas:{k:'mantik',lv:3,m:'{A} {F} {B}',a:{A:n(1),F:sec([['>','b'],['=','e'],['<','k']]),B:n(5)},c:'kosul'},
+ a_sor:{k:'algi',lv:2,m:'{S} diye sor ve cevabı bekle',i:'soru',a:{S:yz('Adın ne?')},kisa:'sor'},
+ a_cevap:{k:'algi',lv:2,m:'cevap',c:'her'},
+ a_tus:{k:'algi',lv:3,m:'{T} tuşu basılı mı?',a:{T:sec(TUS)},c:'kosul'},
+ a_parmak:{k:'algi',lv:3,m:'parmak bana değiyor mu?',c:'kosul'},
+ a_kenar:{k:'algi',lv:3,m:'kenara değiyor muyum?',c:'kosul'},
+ a_uzak:{k:'algi',lv:3,m:'{K} ile aramdaki uzaklık',a:{K:sec(hedefler)},c:'sayi'},
+ a_px:{k:'algi',lv:3,m:'parmağın yatay yeri',c:'sayi'},
+ a_py:{k:'algi',lv:3,m:'parmağın dikey yeri',c:'sayi'},
+ a_sure:{k:'algi',lv:3,m:'kronometre',c:'sayi'},
+ a_sifir:{k:'algi',lv:3,m:'kronometreyi sıfırla',i:'bekle',kisa:'kronometre'},
+ a_zaman:{k:'algi',lv:3,m:'şu anki {F}',a:{F:sec([['saat','sa'],['dakika','dk'],['saniye','sn'],['gün','gun'],['ay','ay'],['yıl','yil']])},c:'sayi'},
+ m_kiyas:{k:'mantik',lv:3,m:'{A} {F} {B}',a:{A:{...n(1),her:1},F:sec([['>','b'],['=','e'],['<','k']]),B:{...n(5),her:1}},c:'kosul'},
  m_ve:{k:'mantik',lv:3,m:'{A} {F} {B}',a:{A:kosul,F:sec([['ve','ve'],['veya','veya']]),B:kosul},c:'kosul'},
  m_degil:{k:'mantik',lv:3,m:'{A} değil',a:{A:kosul},c:'kosul'},
- m_degiyor:{k:'mantik',lv:3,m:'{K} bana değiyor mu?',a:{K:sec(digerleri)},c:'kosul'},
+ m_degiyor:{k:'algi',lv:3,m:'{K} bana değiyor mu?',a:{K:sec(digerleri)},c:'kosul'},
  m_islem:{k:'mantik',lv:3,m:'{A} {F} {B}',a:{A:n(1),F:sec([['+','t'],['−','c'],['×','p'],['÷','l']]),B:n(1)},c:'sayi'},
  m_rastgele:{k:'mantik',lv:3,m:'{A} ile {B} arasında rastgele sayı',a:{A:n(1),B:n(6)},c:'sayi'},
- v_yap:{k:'sayac',lv:3,m:'{V} sayacını {N} yap',i:'sayac',a:{V:sec(SAY),N:n(0,-999)},kisa:'sayaç'},
- v_artir:{k:'sayac',lv:3,m:'{V} sayacını {N} artır',i:'sayac',a:{V:sec(SAY),N:n(1,-999)},kisa:'artır'},
- v_deger:{k:'sayac',lv:3,m:'{V}',a:{V:sec(SAY)},c:'sayi'}
+ m_kalan:{k:'mantik',lv:3,m:'{A} ÷ {B} işleminden kalan',a:{A:n(7),B:n(2)},c:'sayi'},
+ m_tek:{k:'mantik',lv:3,m:'{A} sayısının {F}',a:{A:n(9),F:sec([['yuvarlanmışı','yuv'],['aşağı yuvarlanmışı','asa'],['yukarı yuvarlanmışı','yuk'],['mutlak değeri','mut'],['karesi','kare'],['karekökü','kok'],['sinüsü','sin'],['kosinüsü','cos'],['tanjantı','tan']])},c:'sayi'},
+ m_bir:{k:'mantik',lv:3,m:'{A} ile {B} birleştir',a:{A:yz('Mer'),B:yz('haba')},c:'yazi'},
+ m_harf:{k:'mantik',lv:3,m:'{A} sözünün {N}. harfi',a:{A:yz('Pars'),N:n(1,1)},c:'yazi'},
+ m_uzun:{k:'mantik',lv:3,m:'{A} sözünün uzunluğu',a:{A:yz('Pars')},c:'sayi'},
+ m_icer:{k:'mantik',lv:3,m:'{A} içinde {B} var mı?',a:{A:yz('elma'),B:yz('l')},c:'kosul'},
+ v_yap:{k:'sayac',lv:3,m:'{V} değişkenini {N} yap',i:'sayac',a:{V:sec(SAY),N:{...n(0,-999),her:1}},kisa:'değişken'},
+ v_artir:{k:'sayac',lv:3,m:'{V} değişkenini {N} artır',i:'sayac',a:{V:sec(SAY),N:n(1,-999)},kisa:'artır'},
+ v_deger:{k:'sayac',lv:3,m:'{V}',a:{V:sec(SAY)},c:'her'},
+ v_goster:{k:'sayac',lv:3,m:'{V} değişkenini sahnede göster',i:'goster',a:{V:sec(SAY)},kisa:'göster'},
+ v_gizle:{k:'sayac',lv:3,m:'{V} değişkenini sahnede gizle',i:'gizle',a:{V:sec(SAY)},kisa:'gizle'},
+ l_ekle:{k:'liste',lv:3,m:'{L} listesine {S} ekle',i:'sayac',a:{L:sec(LIS),S:yz('elma')},kisa:'listeye ekle'},
+ l_sil:{k:'liste',lv:3,m:'{L} listesinden {N}. ögeyi sil',i:'gizle',a:{L:sec(LIS),N:n(1,1)},kisa:'listeden sil'},
+ l_bosalt:{k:'liste',lv:3,m:'{L} listesini boşalt',i:'gizle',a:{L:sec(LIS)},kisa:'listeyi boşalt'},
+ l_yaz:{k:'liste',lv:3,m:'{L} listesinin {N}. ögesini {S} yap',i:'sayac',a:{L:sec(LIS),N:n(1,1),S:yz('armut')},kisa:'ögeyi değiştir'},
+ l_araya:{k:'liste',lv:3,m:'{L} listesinde {N}. sıraya {S} koy',i:'sayac',a:{L:sec(LIS),N:n(1,1),S:yz('nar')},kisa:'araya koy'},
+ l_sira:{k:'liste',lv:3,m:'{L} listesinde {S} kaçıncı?',a:{L:sec(LIS),S:yz('elma')},c:'sayi'},
+ l_oge:{k:'liste',lv:3,m:'{L} listesinin {N}. ögesi',a:{L:sec(LIS),N:n(1,1)},c:'her'},
+ l_uzun:{k:'liste',lv:3,m:'{L} listesinin uzunluğu',a:{L:sec(LIS)},c:'sayi'},
+ l_var:{k:'liste',lv:3,m:'{L} listesinde {S} var mı?',a:{L:sec(LIS),S:yz('elma')},c:'kosul'},
+ f_tanim:{k:'islev',lv:3,m:'tanımla: {I}',hat:1,i:'tekrar',a:{I:sec(ISL)},kisa:'tanımla'},
+ f_yap:{k:'islev',lv:3,m:'{I}',i:'basla',a:{I:sec(ISL)},kisa:'fonksiyon'},
+ f_ile:{k:'islev',lv:3,m:'{I} , değer: {N}',i:'basla',a:{I:sec(ISL),N:{...n(1,-999),her:1}},kisa:'fonksiyon'},
+ f_deger:{k:'islev',lv:3,m:'gelen değer',c:'her'},
+ c_indir:{k:'kalem',lv:2,m:'kalemi indir',i:'kalem',kisa:'kalemi indir'},
+ c_kaldir:{k:'kalem',lv:2,m:'kalemi kaldır',i:'kalem',kisa:'kalemi kaldır'},
+ c_renk:{k:'kalem',lv:2,m:'kalem rengini {F} yap',i:'kalem',a:{F:sec(KRENK)},kisa:'kalem rengi'},
+ c_kalin:{k:'kalem',lv:2,m:'kalem kalınlığını {N} yap',i:'kalem',a:{N:n(4,1,60)},kisa:'kalınlık'},
+ c_damga:{k:'kalem',lv:2,m:'damga bas',i:'kostum',kisa:'damga'},
+ c_sil:{k:'kalem',lv:2,m:'çizimleri sil',i:'gizle',kisa:'çizimleri sil'}
 };
 /* beyaz simgeler, 48x48 */
 const c=(d,e='')=>`<path d="${d}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" ${e}/>`,f=d=>`<path d="${d}" fill="#fff"/>`;
@@ -81,17 +153,19 @@ const I={
  gizle:c('M5 24q19-24 38 0-19 24-38 0zM8 41L40 7'),goster:c('M5 24q19-24 38 0-19 24-38 0z')+'<circle cx="24" cy="24" r="6" fill="#fff"/>',sahne:c('M6 9h36v30H6zM7 35l11-13 9 9 6-6 8 9')+'<circle cx="32" cy="18" r="3.5" fill="#fff"/>',
  nota:c('M18 36V11l20-4v25')+'<circle cx="13" cy="36" r="6" fill="#fff"/><circle cx="33" cy="32" r="6" fill="#fff"/>',hoparlor:f('M6 18h9l12-10v32L15 30H6z')+c('M33 17q5 7 0 14M39 11q9 13 0 26'),
  mikrofon:c('M12 22q0 14 12 14t12-14M24 36v7M16 43h16')+'<rect x="17" y="4" width="14" height="25" rx="7" fill="#fff"/>',
+ kalem:c('M9 39l2-9L31 9q3-3 6 0t0 6L18 36zM27 13l7 7'),
  bekle:c('M13 7h22M13 41h22M15 7q0 11 9 17-9 6-9 17M33 7q0 11-9 17 9 6 9 17'),tekrar:c('M9 22q2-12 15-12h13M31 4l7 6-7 6M39 26q-2 12-15 12H11M17 44l-7-6 7-6'),
  sonsuz:c('M24 24q-7-10-13-10a10 10 0 0 0 0 20q6 0 13-10t13-10a10 10 0 0 1 0 20q-6 0-13-10'),gonder:c('M6 22L42 7 29 41l-7-14zM22 27L41 8'),
  eger:c('M24 43V27M24 27Q12 24 12 8M24 27q12-3 12-19M6 14l6-7 6 7M30 14l6-7 6 7'),dur:f('M12 12h24v24H12z'),goz:c('M4 24q20-24 40 0-20 24-40 0z')+'<circle cx="24" cy="24" r="7" fill="#fff"/>'+c('M24 5V2M9 9L7 6M39 9l2-3','stroke-width="4"'),
+ liste:c('M18 12h22M18 24h22M18 36h22')+'<g fill="#fff"><circle cx="9" cy="12" r="3.6"/><circle cx="9" cy="24" r="3.6"/><circle cx="9" cy="36" r="3.6"/></g>',islev:c('M31 8q-9-2-10 8l-3 19q-1 7-8 5M12 21h17M30 29l9 11M39 29l-9 11','stroke-width="4.4"'),
  soru:c('M15 17q0-10 9-10t9 9q0 6-9 11v4M24 40v.1'),sayac:c('M7 13h34v22H7zM24 13v22M15 20v8M33 20v8'),kilit:c('M12 22h24v18H12zM16 22v-5q0-9 8-9t8 9v5')
 };
 const simge=(i,b='')=>`<svg viewBox="0 0 48 48" aria-hidden="true" ${b}>${I[i]||I.kilit}</svg>`;
 
 /* Blockly tanımları */
-Object.entries(KAT).forEach(([k,v])=>v.id=k);Object.entries({olay:'basla',hareket:'yer',gorunum:'soyle',ses:'hoparlor',kontrol:'tekrar',zeka:'goz',mantik:'eger',sayac:'sayac'}).forEach(([k,i])=>KAT[k].i=i);
+Object.entries(KAT).forEach(([k,v])=>v.id=k);Object.entries({olay:'basla',hareket:'yer',gorunum:'soyle',ses:'hoparlor',kontrol:'tekrar',zeka:'goz',mantik:'soru',sayac:'sayac',algi:'dokun',liste:'liste',islev:'islev',kalem:'kalem'}).forEach(([k,i])=>KAT[k].i=i);
 Object.assign(Blockly.config,{snapRadius:60,connectingSnapRadius:90,currentConnectionPreference:10});
-const CIKIS={kosul:'Boolean',sayi:'Number',yazi:'String'};
+const CIKIS={kosul:'Boolean',sayi:'Number',yazi:'String',her:null};
 Blockly.Blocks.sayi={init(){this.appendDummyInput().appendField(new Blockly.FieldNumber(1),'NUM');this.setOutput(true,'Number');this.setStyle('deger')}};
 Blockly.Blocks.metin={init(){this.appendDummyInput().appendField(new Blockly.FieldTextInput('Merhaba!'),'TEXT');this.setOutput(true,'String');this.setStyle('deger')}};
 for(const [tip,b] of Object.entries(B)){
@@ -102,7 +176,7 @@ for(const [tip,b] of Object.entries(B)){
    if(!m){if(p.trim())bek.push([p.trim()]);continue}
    const a=b.a[m[1]];
    if(a.t==='sec')bek.push([new Blockly.FieldDropdown(a.o),m[1]]);
-   else{const g=this.appendValueInput(m[1]);bek.forEach(x=>g.appendField(...x));bek=[];g.setCheck(a.t==='kosul'?'Boolean':a.t==='num'?'Number':['String','Number'])}
+   else{const g=this.appendValueInput(m[1]);bek.forEach(x=>g.appendField(...x));bek=[];if(!a.her)g.setCheck(a.t==='kosul'?'Boolean':a.t==='num'?'Number':['String','Number'])}
   }
   bos();
   (b.ic||[]).forEach((d,i)=>{if(i)this.appendDummyInput().appendField(b.ara);this.appendStatementInput(d)});
@@ -124,7 +198,15 @@ function yeni(tip,deg={}){
  return o;
 }
 function zincir(l){for(let i=0;i<l.length-1;i++)l[i].next={block:l[i+1]};return l[0]}
-window.BLOK={izin:null,KAT,B,simge,yeni,zincir,kimlik,siniflar,digerleri,
- kutu:sv=>({kind:'categoryToolbox',contents:Object.values(KAT).map(k=>({kind:'category',name:k.ad,categorystyle:k.id,contents:Object.entries(B).filter(([t,b])=>b.k===k.id&&(BLOK.izin?BLOK.izin.includes(t):b.lv<=sv)).map(([t])=>{const o=yeni(t);const temiz=x=>{delete x.id;Object.values(x.inputs||{}).forEach(y=>y.shadow&&temiz(y.shadow));return x};return{kind:'block',...temiz(o)}})})).filter(c=>c.contents.length)})
+window.BLOK={izin:null,SABIT,KAT,B,simge,yeni,zincir,kimlik,siniflar,digerleri,
+ kutu:sv=>{const temiz=x=>{delete x.id;Object.values(x.inputs||{}).forEach(y=>y.shadow&&temiz(y.shadow));return x},blok=(t,d)=>({kind:'block',...temiz(yeni(t,d))}),dug=(text,callbackkey)=>({kind:'button',text,callbackkey}),izin=BLOK.izin;
+  const L=Object.values(KAT).map(k=>{let c=Object.entries(B).filter(([t,b])=>b.k===k.id&&(izin?izin.includes(t):b.lv<=sv)).map(([t])=>t);
+   if(!izin&&sv>2){/* çocuğun kendi oluşturdukları */
+    if(k.id==='sayac')return{k,c:[dug('Değişken oluştur','degisken'),...c.map(t=>blok(t,SAY().length>4?{V:SAY().at(-1)[1]}:{}))]};
+    if(k.id==='liste')return{k,c:[dug('Liste oluştur','liste'),...(P.liste?.length?c.map(t=>blok(t,{L:P.liste.at(-1).id})):[])]};
+    if(k.id==='islev')return{k,c:[dug('Fonksiyon oluştur','islev'),...(P.islev||[]).flatMap(f=>[blok(f.deger?'f_ile':'f_yap',{I:f.id}),blok('f_tanim',{I:f.id})]),...((P.islev||[]).some(f=>f.deger)?[blok('f_deger')]:[])]}}
+   return{k,c:c.map(t=>blok(t))}}).filter(q=>q.c.length).map(q=>({kind:'category',name:q.k.ad,categorystyle:q.k.id,contents:q.c}));
+  if(!izin&&sv===2)L.push({kind:'category',name:'Daha fazla',categorystyle:'sayac',contents:[dug('İleri blokları aç','ileri')]});
+  return{kind:'categoryToolbox',contents:L}}
 };
 })();

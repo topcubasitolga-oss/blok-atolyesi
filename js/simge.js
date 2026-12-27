@@ -7,8 +7,8 @@ const kur=l=>{let son=null;for(let i=l.length-1;i>=0;i--){const o={...l[i].b,inp
 class Simge{
  constructor(kap,kid){this.kid=kid;this.el=kap;kap.classList.add('sed');kap.innerHTML='<div class="sat"></div><div class="palet"><div class="sek"></div><div class="tas"></div></div>';
   this.sat=kap.querySelector('.sat');this.tas=kap.querySelector('.tas');this.sek=kap.querySelector('.sek');this.kat='olay';
-  this.sek.innerHTML=Object.values(KAT).filter(k=>Object.entries(B).some(([t,b])=>b.k===k.id&&b.lv===1&&(!BLOK.izin||BLOK.izin.includes(t)))).map(k=>`<button data-k="${k.id}" class="kt" style="--r:${k.r}"><i>${simge(k.i)}</i>${k.ad}</button>`).join('');
-  this.sek.onclick=e=>{const b=e.target.closest('button');if(b){this.kat=b.dataset.k;this.paletCiz()}};
+  this.sek.innerHTML=Object.values(KAT).filter(k=>Object.entries(B).some(([t,b])=>b.k===k.id&&b.lv===1&&(!BLOK.izin||BLOK.izin.includes(t)))).map(k=>`<button data-k="${k.id}" class="kt" style="--r:${k.r}"><i>${simge(k.i)}</i>${k.ad}</button>`).join('')+(BLOK.izin?'':`<button data-ileri class="kt" style="--r:#4a5872"><i>${simge('islev')}</i>Daha fazla blok</button>`);
+  this.sek.onclick=e=>{const b=e.target.closest('button');if(b?.dataset.ileri!==undefined)return document.querySelector('[data-sv="3"]').click();if(b){this.kat=b.dataset.k;this.paletCiz()}};
   this.el.addEventListener('pointerdown',e=>this.bas(e));this.yukle();this.paletCiz()}
  get kar(){return P.karakterler.find(k=>k.id===this.kid)}
  yukle(){this.dizi=(this.kar?.ws?.blocks?.blocks||[]).slice().sort((a,b)=>(a.y||0)-(b.y||0)).map(b=>({x:b.x,y:b.y,l:coz(b)}));this.ciz()}
