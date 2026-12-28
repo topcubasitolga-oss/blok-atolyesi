@@ -36,3 +36,5 @@ Paylaş: oyunun tamamı bağlantının ve QR kodun içinde gider (js/paylas.js).
 QR kitaplığı: lib/qrcode.min.js, Kazuhiko Arase, MIT lisansı.
 
 Sınıf sistemi: js/sinif.js. Çocuk sınıf kodu, takma ad ve gizli resimle katılır; ad, soyad, e-posta istenmez. Öğretmen sınıf kodu ve öğretmen anahtarıyla paneline girer. Bilgiler Supabase üzerinde (Frankfurt) durur, tablolar dışarıya kapalıdır, yalnızca sunucu/sinif.sql içindeki işlevlerle ulaşılır. Sınıfa katılmayan çocuktan hiçbir bilgi gitmez.
+
+Koddaki sarı “Başla’ya basılınca” bloğuna dokunmak da oyunu başlatır.

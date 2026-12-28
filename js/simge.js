@@ -39,7 +39,7 @@ class Simge{
  icinde(l,id){return l.some(n=>n.b.id===id||Object.values(n.ic).some(k=>this.icinde(k,id)))}
  ekleSona(g){const s=this.dizi.at(-1)?.l;if(!s||B[g[0].b.type].hat||B[s.at(-1)?.b.type]?.son)this.dizi.push({l:g});else s.push(...g);this.kaydet();this.sat.scrollTop=1e6}
  dokun(id,el){const r=this.bul(id);if(!r)return;const b=r.n.b,t=B[b.type];if(t.lv>1)return UYG.bildir('Bu blok üst seviyede yapılmış. Değiştirmek için Blok ya da İleri seviyeye geç.');
-  const a=Object.entries(t.a||{})[0];if(!a){if(t.hat)MOTOR.tek(kur(r.l),this.kid);return}const[ad,o]=a;if(b.type==='s_ses')return UYG.sesSec(b.fields.F,v=>{const q=this.bul(id).n.b;q.fields={...q.fields,F:v};this.kaydet()});if(o.t!=='sec'&&b.inputs?.[ad]?.block)return UYG.bildir('Bu değer İleri seviyede bir blokla hesaplanıyor.');
+  const a=Object.entries(t.a||{})[0];if(!a){if(t.hat)UYG.basliktan(b.type,()=>kur(r.l),this.kid);return}const[ad,o]=a;if(b.type==='s_ses')return UYG.sesSec(b.fields.F,v=>{const q=this.bul(id).n.b;q.fields={...q.fields,F:v};this.kaydet()});if(o.t!=='sec'&&b.inputs?.[ad]?.block)return UYG.bildir('Bu değer İleri seviyede bir blokla hesaplanıyor.');
   UYG.deger(el,o,o.t==='num'?+b.inputs[ad].shadow.fields.NUM:o.t==='yazi'?b.inputs[ad].shadow.fields.TEXT:b.fields[ad],v=>{const q=this.bul(id).n.b;if(o.t==='sec')q.fields={...q.fields,[ad]:v};else q.inputs={...q.inputs,[ad]:{shadow:{...q.inputs[ad].shadow,fields:o.t==='num'?{NUM:v}:{TEXT:v}}}};this.kaydet()},ad)}
  parla(id,v){this.sat.querySelector(`[data-id="${id}"]`)?.classList.toggle('parla',v)}
 }
