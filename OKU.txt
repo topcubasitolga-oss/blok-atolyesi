@@ -31,3 +31,6 @@ Başka cihaza taşımak için Projeler > Dosyaya kaydet.
 Kullanılan açık kaynak: Blockly (Apache 2.0), Nunito yazı tipi (SIL OFL 1.1).
 
 Büyük oyun kipi: “Oyna” ile açılan oyun bütün ekranda oynanır; 3-2-1 sayımı, kazanma ve kaybetme kartı, rekor vardır (js/oynat.js). Kod eksikse Pars neyin eksik olduğunu söyler. Biten her oyunun sonunda üç değiştirme fikri çıkar.
+
+Paylaş: oyunun tamamı bağlantının ve QR kodun içinde gider (js/paylas.js). Sunucu ve üyelik yoktur. Çizilen karakterler küçültülerek yalnızca bağlantıyla, ses kayıtları yalnızca dosyayla gider. Açılan başka proje eskisini silmez, eskisi Projeler penceresinde “Son projelerim” bölümünde durur (en çok 8).
+QR kitaplığı: lib/qrcode.min.js, Kazuhiko Arase, MIT lisansı.

@@ -56,5 +56,5 @@ function belge(ileri){const t=new Date(I.rz.oyengel||Date.now()).toLocaleDateStr
 const serit=()=>{const n=Object.keys(I.rz).length;return`<button class="snb" data-y="senlik"><img src="img/senlik_${n||usta()?'yanik':'sonuk'}.webp" alt=""><b>Pars’ın Oyun Şenliği</b><span>${BAS[basamak()].ad}</span><span>${n} / ${R.length} rozet</span><span>${cini()} çini</span><em>${usta()?'Şenlik başladı, gir':'Şenlik alanına gir'}</em></button>`};
 window.SENLIK={R,kontrol,kutla,senlik,rozetler,dolap,belge,serit,usta,cini,beceri(k){I[k]=true;yaz();const y=kontrol();if(y.length)rozetKart(y[0],()=>{})}};
 /* daha önce yapılmış işlerin rozetleri açılışta verilir */
-if(!window.claude?.hot?.data)G.ev();
+if(!window.claude?.hot?.data)PAYLAS.gelen().then(v=>v||G.ev());
 })();

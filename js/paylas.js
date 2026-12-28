@@ -1,0 +1,68 @@
+/* Paylaşma: oyunun tamamı bağlantının (ve QR kodun) içinde gider; sunucu, üyelik, yükleme yoktur */
+(function(){
+const $=s=>document.querySelector(s),YER='https://topcubasitolga-oss.github.io/blok-atolyesi/',QEN=1900,BEN=12000,kac=s=>UYG.kacis(s);
+const yer=()=>location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):YER;
+/* ---- kısa yazım: blok = [tür, alanlar, girdiler], zincir = blok listesi, sayı ve metin olduğu gibi ---- */
+const golge=s=>s.type==='sayi'?+s.fields?.NUM||0:s.type==='metin'?String(s.fields?.TEXT??''):{t:blok(s)};
+const kirp=a=>{while(a.length>1&&!a.at(-1))a.pop();return a};
+function blok(b){const g={};for(const[k,i]of Object.entries(b.inputs||{})){const s=i.shadow&&golge(i.shadow),z=i.block&&zin(i.block);g[k]=z?(s===undefined?{z}:{z,s}):s}
+ return kirp([b.type,b.fields&&Object.keys(b.fields).length?b.fields:0,Object.keys(g).length?g:0,b.enabled===false||b.disabledReasons?.length?1:0])}
+const zin=b=>{const l=[];for(;b;b=b.next?.block)l.push(blok(b));return l};
+const yaz1=q=>typeof q==='number'?{type:'sayi',id:BLOK.kimlik(),fields:{NUM:q}}:typeof q==='string'?{type:'metin',id:BLOK.kimlik(),fields:{TEXT:q.slice(0,300)}}:Array.isArray(q?.t)?blokAc(q.t):undefined;
+let derin=0;function blokAc(a){if(!Array.isArray(a)||typeof a[0]!=='string'||++derin>6000)throw 0;const b={type:a[0],id:BLOK.kimlik()};
+ if(a[1]){b.fields={};for(const[k,v]of Object.entries(a[1])){if(!/^\w{1,12}$/.test(k))throw 0;b.fields[k]=typeof v==='number'||typeof v==='boolean'?v:String(v).slice(0,300)}}
+ if(a[2]){b.inputs={};for(const[k,q]of Object.entries(a[2])){if(!/^\w{1,12}$/.test(k))throw 0;const i={};if(q&&typeof q==='object'&&q.z){i.block=zinAc(q.z);if(q.s!==undefined)i.shadow=yaz1(q.s)}else i.shadow=yaz1(q);b.inputs[k]=i}}if(a[3])b.enabled=false;return b}
+function zinAc(l){let ilk,son;for(const a of l){const b=blokAc(a);if(son)son.next={block:b};else ilk=b;son=b}return ilk}
+const EK=['aci','kosl'],LIS={d:'degisken',l:'liste',i:'islev',h:'haber'};
+function kisalt(p,b,res){const o={v:1,a:b.ad,y:b.yapan||0,n:b.anlat||0,e:p.seviye,s:[p.sahne,...p.sahneler.filter(s=>s!==p.sahne)],k:p.karakterler.map(k=>{const e={};for(const q of EK)if(k[q]!==undefined)e[q]=k[q];return kirp([k.id,k.ad===CIZIM.karAd(k.kar)?0:k.ad,k.kar,Math.round(k.x),Math.round(k.y),k.boy??1,(k.ws?.blocks?.blocks||[]).map(zin),k.kos||0,Object.keys(e).length?e:0])})};
+ for(const[q,t]of Object.entries(LIS))if(p[t]?.length)o[q]=p[t];if(p.zeka?.siniflar?.length)o.z=p.zeka.siniflar.map(s=>({...s,ornek:s.ornek.map(c=>c.map(z=>({c:z.c,w:z.w,p:z.p.map(n=>Math.round(n))})))}));if(res&&Object.keys(res).length)o.r=res;for(const q of['y','n'])if(!o[q])delete o[q];return o}
+function genislet(o){if(o?.v!==1||!Array.isArray(o.k)||o.k.length>60)throw 0;derin=0;const m=(s,n)=>String(s||'').replace(/\s+/g,' ').trim().slice(0,n);
+ return{ad:m(o.a,30)||'Oyun',...(o.y&&{yapan:m(o.y,16)}),...(o.n&&{anlat:m(o.n,90)}),seviye:o.e,sahne:o.s[0],sahneler:o.s.slice(0,30),secili:o.k[0][0],zeka:{siniflar:(o.z||[]).slice(0,6)},...(o.r&&{res:o.r}),...Object.fromEntries(Object.entries(LIS).filter(([q])=>o[q]).map(([q,t])=>[t,o[q]])),
+  karakterler:o.k.map(([id,ad,kar,x,y,boy,st,kos,e])=>({id,ad:m(ad,18)||CIZIM.karAd(kar)||(o.r?.[kar]&&m(o.r[kar].ad,18))||'Karakter',kar,x,y,boy,...(kos&&{kos}),...(+e?.aci&&{aci:+e.aci}),...(Array.isArray(e?.kosl)&&{kosl:e.kosl}),duzenle:true,ws:{blocks:{languageVersion:0,blocks:(st||[]).map((l,i)=>({...zinAc(l),x:30,y:30+i*170}))}}}))}}
+/* ---- sıkıştırma; QR'da yalnızca rakam kullanılır, en sık o sığar ---- */
+const akis=async(b,T,en=1/0)=>{const r=new Blob([b]).stream().pipeThrough(T).getReader(),l=[];let n=0;for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>en){r.cancel();throw 0}l.push(value)}return new Uint8Array(await new Blob(l).arrayBuffer())};
+const b64=u=>{let s='';for(const c of u)s+=String.fromCharCode(c);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},b64Ac=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const rakam=u=>{let h='1';for(const c of u)h+=c.toString(16).padStart(2,'0');return BigInt('0x'+h).toString()},rakamAc=s=>{const h=BigInt(s).toString(16).slice(1);return Uint8Array.from(h.match(/../g),q=>parseInt(q,16))};
+const sikistir=o=>akis(new TextEncoder().encode(JSON.stringify(o)),new CompressionStream('deflate-raw'));
+async function coz(h){const m=/^#(o|n)=([\w-]+)$/.exec(h);if(!m||m[2].length>400000||m[1]==='n'&&!/^\d+$/.test(m[2]))throw 0;return genislet(JSON.parse(new TextDecoder().decode(await akis(m[1]==='o'?b64Ac(m[2]):rakamAc(m[2]),new DecompressionStream('deflate-raw'),2e6))))}
+/* çizilen karakterler küçültülerek gider */
+const kucult=(r)=>new Promise(b=>{const i=new Image;i.onerror=()=>b(r);i.onload=()=>{const en=r.tur==='sahne'?360:130,o=Math.min(1,en/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.max(1,i.width*o);c.height=Math.max(1,i.height*o);c.getContext('2d').drawImage(i,0,0,c.width,c.height);const v=c.toDataURL('image/webp',.6);b({ad:r.ad,tur:r.tur,veri:v.length<r.veri.length?v:r.veri})};i.src=r.veri});
+async function hazirla(b){const res={};for(const[k,r]of Object.entries(UYG.kullanilan()))res[k]=await kucult(r);const u=await sikistir(kisalt(P,b,res)),t=yer();return{bayt:u.length,bag:t+'#o='+b64(u),qr:u.length<=QEN?[t+'#n=',rakam(u)]:null,cizim:Object.keys(res).length,ses:!!P.kayit?.length&&JSON.stringify(P.karakterler).includes('"s_kayit"')}}
+function qrYap([on,r]){for(const d of['M','L'])try{const q=qrcode(0,d);q.addData(on,'Byte');q.addData(r,'Numeric');q.make();if(d==='M'&&q.getModuleCount()>105)continue;return q}catch{}return null}
+function qrSvg(q){const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x)){let w=1;while(x+w<n&&q.isDark(y,x+w))w++;d+=`M${x+4} ${y+4}h${w}v1h-${w}z`;x+=w-1}return`<svg viewBox="0 0 ${n+8} ${n+8}" shape-rendering="crispEdges" role="img" aria-label="Oyunun QR kodu"><path fill="#fff" d="M0 0h${n+8}v${n+8}H0z"/><path fill="#111a33" d="${d}"/></svg>`}
+/* ---- oyun kartı: resim, ad ve QR, yazdırmak ya da veliye göndermek için ---- */
+const resim=s=>new Promise(b=>{const i=new Image;i.onload=()=>b(i);i.onerror=()=>b(null);i.src=s});
+async function kartCiz(b,q){const c=document.createElement('canvas');c.width=1080;c.height=1620;const x=c.getContext('2d'),yazi=(s,y,p,r='#1e2a47',en=940)=>{let n=p;do x.font=`800 ${n}px Nunito, sans-serif`;while(x.measureText(s).width>en&&(n-=2)>18);x.fillStyle=r;x.textAlign='center';x.fillText(s,540,y)};await document.fonts?.load('800 60px Nunito');
+ x.fillStyle='#fff';x.fillRect(0,0,1080,1620);x.fillStyle='#1e2a47';x.fillRect(0,0,1080,96);yazi('Blok atölyesi',64,40,'#fff');
+ x.save();x.beginPath();x.roundRect(170,124,740,555,28);x.fillStyle='#dcebf7';x.fill();x.clip();if(location.protocol!=='file:'){const s=await resim(CIZIM.sahne(P.sahne));if(s)x.drawImage(s,170,124,740,555);
+  for(const k of P.karakterler.slice(0,14)){const w=740*.2*(k.boy||1),gx=170+k.x/480*740,gy=124+k.y/360*555;const src=RES[k.kar]?.veri||`img/${k.kar}_${k.kos||'govde'}.webp`;const i=await resim(src)||await resim(`img/${k.kar}_govde.webp`);if(i){const o=w/Math.max(i.width,i.height);x.drawImage(i,gx-i.width*o/2,gy-i.height*o/2,i.width*o,i.height*o)}}}x.restore();
+ yazi(b.ad,770,64);let y=822;if(b.yapan){yazi('Yapan: '+b.yapan,y,36,'#8a5a00');y+=48}if(b.anlat){yazi(b.anlat,y,32,'#4a5872',980);y+=30}
+ if(q){const n=q.getModuleCount(),m=Math.floor(620/(n+8)),w=m*(n+8),bx=Math.round(540-w/2),by=900;x.fillStyle='#111a33';for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(q.isDark(i,j))x.fillRect(bx+(j+4)*m,by+(i+4)*m,m,m);yazi('Oynamak için telefonunun kamerasını koda tut',1570,34)}return new Promise(r=>c.toBlob(r,'image/png'))}
+const indir=(blob,ad)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
+/* ---- paylaşma penceresi ---- */
+const doluMu=()=>P.karakterler.some(k=>(k.ws?.blocks?.blocks||[]).some(b=>b.next||Object.keys(b.inputs||{}).length));
+async function ac(){const A=GOREV.A;if(A&&!A.oyun)return UYG.bildir('Bu bir görev. Kendi projeni ya da yaptığın oyunu paylaşabilirsin.');if(!doluMu())return UYG.bildir('Önce projene biraz kod ekle, sonra paylaş.');if(!window.CompressionStream||!window.BigInt)return UYG.bildir('Bu tarayıcı eski. Projeler bölümünden dosyaya kaydedip gönderebilirsin.');
+ if(MOTOR.calisiyor){MOTOR.durdur();MOTOR.hazirla()}UYG.kapat();const bl=A?.bl,b={ad:(bl?bl.yer:P.ad&&P.ad!=='projem'?P.ad:'')||'Oyunum',yapan:P.yapan||GOREV.I.takma||'',anlat:P.anlat||(bl?OYNAT.hedefi(bl):'')||''};
+ const e=GOREV.perde('pay',`<div class="kk pyk" role="dialog" aria-label="Oyununu paylaş"><button class="pyx" data-x="kapat" aria-label="Kapat">×</button><h2>Oyununu paylaş</h2><div class="pyi"><div class="pyq"><button id="pyQ" data-x="buyut" aria-label="QR kodu büyüt"></button><p id="pyN"></p></div><div class="pyf"><label>Oyunun adı<input id="pyA" maxlength="30" autocomplete="off"></label><label>Yapan<input id="pyY" maxlength="16" autocomplete="off" placeholder="İlk adın ya da takma adın"></label><label>Oyunda ne yapılacak?<input id="pyG" maxlength="90" autocomplete="off" placeholder="Örneğin: 5 elma topla"></label><div class="pyd">${navigator.share?'<button class="ana" data-x="gonder">Gönder</button>':''}<button ${navigator.share?'':'class="ana"'} data-x="kopya">Bağlantıyı kopyala</button><button data-x="kart">Kartı kaydet</button><button data-x="dosya">Dosya olarak kaydet</button></div><p class="pyu">Oyun bağlantının içinde gider, hiçbir yere yüklenmez. Bağlantıyı alan herkes oyunu ve yazdıklarını görür. Soyadını, okulunu, telefonunu yazma.</p></div></div></div>`);
+ $('#pyA').value=b.ad;$('#pyY').value=b.yapan;$('#pyG').value=b.anlat;let s=null,q=null,z=0,no=0;
+ const yap=async()=>{const n=++no;Object.assign(b,{ad:$('#pyA').value.trim()||'Oyunum',yapan:$('#pyY').value.trim(),anlat:$('#pyG').value.trim()});const y=await hazirla(b);if(n!==no)return;s=y;q=y.qr&&qrYap(y.qr);$('#pyQ').innerHTML=q?qrSvg(q):'';$('#pyQ').hidden=!q;const uz=y.bag.length>BEN;for(const d of e.querySelectorAll('[data-x=gonder],[data-x=kopya]'))d.disabled=uz;e.querySelector('[data-x=kart]').disabled=!q;
+  $('#pyN').textContent=(q?'Telefonun kamerasını koda tut, oyun açılsın.':uz?'Bu oyunda büyük çizimler var, bağlantıya sığmadı. Dosya olarak kaydedip gönder. Alan kişi Projeler bölümünden açar.':'Bu oyun QR koda sığmayacak kadar büyük. Bağlantıyla gönderebilirsin.')+(y.ses?' Ses kayıtların bağlantıyla gitmez, yalnızca dosyayla gider.':'')};
+ e.oninput=()=>{clearTimeout(z);z=setTimeout(yap,250)};
+ e.onclick=async v=>{if(v.target===e){e.hidden=true;return}const x=v.target.closest('[data-x]')?.dataset.x;if(!x)return;if(x==='kapat'){e.hidden=true;return}if(x==='buyut'){e.querySelector('.pyk').classList.toggle('bqr');return}
+  clearTimeout(z);await yap();if(GOREV.I.takma!==b.yapan){GOREV.I.takma=b.yapan;GOREV.yaz()}const da=b.ad.replace(/[^\p{L}\p{N} _-]/gu,'').trim()||'oyun',m=`${b.yapan?b.yapan+' bir oyun yaptı':'Bir oyun yaptım'}: ${b.ad}`;
+  if(x==='kopya'){try{await navigator.clipboard.writeText(s.bag)}catch{const t=document.createElement('textarea');t.value=s.bag;e.append(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)return UYG.bildir('Kopyalanamadı. QR kodu ya da dosyayı kullan.')}UYG.bildir('Bağlantı kopyalandı. Mesaja yapıştırıp gönder.')}
+  if(x==='gonder')navigator.share({title:b.ad,text:m,url:s.bag}).catch(()=>{});
+  if(x==='kart'){const k=await kartCiz(b,q);k?indir(k,da+' oyun karti.png'):UYG.bildir('Kart hazırlanamadı.')}
+  if(x==='dosya')indir(new Blob([JSON.stringify({...JSON.parse(UYG.paket()),...b})],{type:'application/json'}),da+'.blok.json')};
+ e.hidden=false;await yap()}
+/* ---- bağlantıyla gelen oyun: önce oynanır; çocuğun kendi projesine dokunulmaz ---- */
+let M=null;function cik(){if(!M)return;M=null;OYNAT.kapat();MOTOR.durdur();document.body.classList.remove('demo','oynat','gorevde');history.replaceState(null,'',location.pathname+location.search);UYG.serbest()}
+function kopyala(){const p=JSON.parse(UYG.paket()),kim=p.yapan;delete p.yapan;cik();UYG.projeAc(UYG.denetle(p));if(kim)UYG.bildir(`Bu kodu ${kim} yazdı. Şimdi sıra sende: değiştir, dene, sen de paylaş!`)}
+async function gelen(){if(!/^#[on]=/.test(location.hash))return false;let p;try{p=UYG.denetle(await coz(location.hash))}catch{history.replaceState(null,'',location.pathname+location.search);GOREV.ev();UYG.bildir('Bu oyun açılamadı. Bağlantı eksik gelmiş olabilir, bir daha iste.');return true}
+ if(GOREV.aktif)GOREV.cik();if(!M)UYG.serbestSakla();for(const i of['ev','harita','kart','pay','perde'])if($('#'+i))$('#'+i).hidden=true;M=p;document.body.classList.add('demo','oynat','gorevde');UYG.ac(p);
+ $('#gst').innerHTML=`<span class="gkar">${CIZIM.kar(P.karakterler[0].kar,P.karakterler[0].kos)}</span><div class="gm"><small>${p.yapan?kac(p.yapan)+' yaptı':'Seninle paylaşıldı'}</small><b>${kac(p.ad)}</b><p>Önce oyna. Beğenirsen kodunu açıp değiştir.</p></div><div class="gd"><button id="pyO">Kodunu aç</button><button id="pyE" class="gson">Ben de yapacağım</button></div>`;$('#pyO').onclick=kopyala;$('#pyE').onclick=()=>{cik();GOREV.ev()};
+ OYNAT.ac({tur:'misafir',ad:p.ad,yapan:p.yapan,hedef:p.anlat||'',ben:kopyala,rekor:()=>undefined,rekorYaz(){},konfeti(){}});return true}
+for(const i of['bEv','bYol','bProje'])$('#'+i).addEventListener('click',cik,true);
+$('#bPay').onclick=ac;addEventListener('hashchange',()=>gelen());addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pay'))$('#pay').hidden=true});
+window.PAYLAS={ac,gelen,cik,coz,kisalt,genislet,hazirla,qrYap,qrSvg,get misafir(){return!!M}};
+})();
