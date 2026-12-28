@@ -10,8 +10,10 @@ function cal(id,metin){const ben=sira;return new Promise(r=>{
  const v=trSes();if(!v||!metin)return r(false);const u=new SpeechSynthesisUtterance(metin);u.lang='tr-TR';u.voice=v;u.rate=.95;u.onend=()=>r(ben===sira);u.onerror=()=>r(false);speechSynthesis.speak(u)})}
 const A=window.ANLAT={VAR,dur,otoMu:kucuk=>oto===null||oto===undefined?!!kucuk:oto==='1',otoYaz(v){oto=v?'1':'0';try{localStorage.setItem(KAY,oto)}catch{}},
  async oku(l,b){const ayni=b&&b===dugme;dur();if(ayni)return true;const ben=sira;isaret(b);let oldu=false;for(const[id,m]of l){if(ben!==sira)return oldu;oldu=await cal(id,m)||oldu}if(ben===sira)isaret();return oldu},
- dugme:(id,buyuk)=>VAR.has(id)?`<button class="dinle ${buyuk?'':'kck'}" data-din="${id}" aria-label="Dinle">${BLOK.simge('hoparlor')}${buyuk?'<span>Dinle</span>':''}</button>`:''};
-document.addEventListener('click',e=>{const b=e.target.closest?.('[data-din]');if(b){e.stopPropagation();A.oku([[b.dataset.din]],b)}},true);
+ okurMu:id=>VAR.has(id)||!!trSes(),
+ /* hazır sesi olmayan metni cihazın Türkçe sesi okur */
+ dugme:(id,buyuk,metin)=>VAR.has(id)||metin&&trSes()?`<button class="dinle ${buyuk?'':'kck'}" data-din="${id}" data-met="${UYG.kacis(metin||'')}" aria-label="Dinle">${BLOK.simge('hoparlor')}${buyuk?'<span>Dinle</span>':''}</button>`:''};
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-din]');if(b){e.stopPropagation();A.oku([[b.dataset.din,b.dataset.met]],b)}},true);
 document.addEventListener('change',e=>{if(e.target.matches?.('[data-oto]')){A.otoYaz(e.target.checked);if(!e.target.checked)dur()}});
 
 /* ---- ses kaydı: kayıtlar projenin içinde (P.kayit) durur, hiçbir yere gönderilmez ---- */

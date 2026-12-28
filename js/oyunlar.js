@@ -96,8 +96,11 @@ YOL.GIZLI={id:'gizli',sah:'senlik',yer:'Şenlik yakalamaca',konu:'',oyun:1,serbe
  coz:()=>({k1:[[Y('o_tus',{T:'sag'}),Y('h_sag',{N:1})],[Y('o_tus',{T:'sol'}),Y('h_sol',{N:1})],[Y('o_basla'),Y('h_hiz',{H:'0.6'}),Y('v_yap',{V:'puan',N:0}),Y('v_yap',{V:'sure',N:40}),Y('k_tekrar',{N:40,DO:[Y('k_bekle',{N:1}),Y('v_artir',{V:'sure',N:-1})]}),Y('k_haber',{R:'sari'}),Y('g_soyle',{S:'Şenlik bizim!'}),Y('k_dur')],[Y('o_haber',{R:'sari'}),Y('g_dans')]],
   k2:dus('1'),k3:dus('1.8'),k4:dus('1'),k5:[[Y('o_dokun'),Y('g_kostumyap',{N:5}),Y('s_ses',{F:'pat'}),Y('v_artir',{V:'puan',N:2}),Y('g_gizlen'),Y('h_rast'),Y('g_kostumyap',{N:3}),Y('g_gorun')],[Y('o_basla'),surekli(Y('k_bekle',{N:2}),Y('h_rast'))]],
   k6:[[Y('o_basla'),surekli(Y('g_dans'),Y('k_bekle',{N:1}))]],k7:[[Y('o_basla'),surekli(Y('h_zipla',{N:2}),Y('k_bekle',{N:1}))]]})}]}}
+/* basamaklar: 1 Başlangıç, 2 Kolay, 3 Orta, 4 Usta. Her basamakta kolaydan zora sıralanır */
+{const bas={oyaraba:1,oyyuru:1,oyakvaryum:2,oybalon:2,oykopek:2,oykedi:2,oyengel:3,oykendi:4};O.forEach(o=>o.bas=bas[o.id]);O.push(...OYUN2({Y,k,calis,enaz,vardi,D,surekli}));
+ const SIRA='oyaraba oyyuru oyroket oypenguen oygol oypiyano oyakvaryum oybalon oykopek oykedi oyelma oyrobot oyyol oykonsol oyportakal oyengel oymaymun oypong oylabirent oyquiz oykurabiye oyses oyalarm oykus oysapan oyuzay oytugla oyyilan oykendi'.split(' ');O.sort((a,b)=>SIRA.indexOf(a.id)-SIRA.indexOf(b.id))}
 const hepsi=new Set();
-for(const o of O){o.oyun=1;o.ad=o.yer;o.g.forEach((t,i)=>{const n=i+1;t.oyun=1;t.kar=o.kar(n);t.coz=()=>o.kod(n);t.onceki=i?()=>o.kod(i):null;t.sahneler=[o.sah];t.kar.forEach(q=>q.y=q.y)})
+for(const o of O){o.oyun=1;o.ad=o.yer;o.g.forEach((t,i)=>{const n=i+1;t.oyun=1;t.kar=o.kar(n);t.coz=()=>o.kod(n);t.onceki=i?()=>o.kod(i):null;t.sahneler=o.sahneler||[o.sah];if(o.hazir&&!i)t.hazir=o.hazir;t.kar.forEach(q=>q.y=q.y)})
  const gez=b=>{if(!b)return;hepsi.add(b.type);Object.values(b.inputs||{}).forEach(i=>gez(i.block));gez(b.next?.block)};o.g.forEach(t=>Object.values(t.coz()).forEach(l=>l.forEach(s=>s.forEach(gez))))}
 O.at(-1).g.forEach(t=>t.izin=[...hepsi].concat('g_buyu','g_kucul','s_seslendir','s_kayit','g_sahne','g_sonraki','o_sahne'));
 YOL.B.push(...O);YOL.ILK=YOL.B.length-O.length;

@@ -19,9 +19,11 @@ const SES={
 class Dur extends Error{}
 /* hızlı kipte kısa beklemeler atlanır, ekran arada bir tazelenir */
 let adimSay=0;const sn=(ms,t)=>M.turbo&&ms<46&&++adimSay%400?(t.tur===M.tur?Promise.resolve():Promise.reject(new Dur)):new Promise((r,j)=>setTimeout(()=>t.tur===M.tur?r():j(new Dur),ms*M.hiz));
+/* sayı işleri beklemeden biter; arka arkaya çok olursa ekrana sıra verilir. Tekrar blokları her turda zaten bekler */
+let kisaSay=0;const kisa=t=>t.tur!==M.tur?Promise.reject(new Dur):++kisaSay%60?Promise.resolve():sn(4,t);
 function gecis(ms,f,t){return new Promise((r,j)=>{const b=performance.now();(function k(){if(t.tur!==M.tur)return j(new Dur);const u=Math.min(1,(performance.now()-b)/(ms*M.hiz));f(u);u<1?requestAnimationFrame(k):r()})()})}
 const kis=(v,a,b)=>Math.max(a,Math.min(b,v));
-const durum=k=>({x:k.x,y:k.y,olcek:k.boy||1,aci:0,gor:true,yon:1,zip:0,soz:'',hal:'',bas:0,hiz:1,kos:k.kos,kar:k.kar,kosl:k.kosl,deg:new Set()});
+const durum=k=>({x:k.x,y:k.y,olcek:k.boy||1,aci:+k.aci||0,gor:true,yon:1,zip:0,soz:'',hal:'',bas:0,hiz:1,kos:k.kos,kar:k.kar,kosl:k.kosl,deg:new Set()});
 /* ikizler (klonlar): her birinin kendi durumu vardır, kodu asıl karakterinkidir */
 const KL=new Map(),ana=id=>KL.get(id)||id,kisi=id=>P.karakterler.find(k=>k.id===ana(id)),ikizleri=k=>[k,...[...KL].filter(([,a])=>a===k).map(([i])=>i)];let klNo=0,cer=null;
 function klonSil(id){KL.delete(id);delete D[id];document.getElementById('kr-'+id)?.remove();document.getElementById('sz-'+id)?.remove()}
@@ -44,9 +46,14 @@ const azHareket=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 function toz(id,n,g=1){const s=D[id],k=document.getElementById('sahne');if(!s?.gor||M.hiz<1||azHareket||!k||P.sahne==='beyaz'&&M.sahne!==undefined&&M.sahne==='beyaz')return;for(let i=0;i<n;i++){const e=document.createElement('i');e.className='toz';const yan=(Math.random()-.5)*26*g-(n<4?s.yon*10:0);e.style.cssText=`left:${(s.x+yan*.5)/4.8}%;top:${(s.y+43*s.olcek)/3.6}%;--x:${yan*1.5}px;--y:${-6-Math.random()*13}px;--b:${.7+Math.random()*.8};animation-delay:${i*35}ms`;e.onanimationend=()=>e.remove();k.append(e)}}
 /* yüzünü gittiği yöne çevir; balık gibi olanlar eğilir de */
 function don(s){if(s.stil==='yok')return;if(s.stil==='tam'){s.yon=1;s.aci=s.bas;return}const c=Math.cos(s.bas*Math.PI/180);if(Math.abs(c)>.02)s.yon=c<0?-1:1;if(T(s).egik){let a=s.yon<0?s.bas-180:s.bas;a=((a+180)%360+360)%360-180;s.aci=a}}
-const degiyor=(a,b)=>{const p=D[a],q=D[b];return!!(p&&q&&p.gor&&q.gor&&Math.hypot(p.x-q.x,(p.y-p.zip-q.y+q.zip)*.9)<(T(p).r??34)*p.olcek+(T(q).r??34)*q.olcek)};
+/* raket, tuğla, kutu ve boru gibi köşeli eşyalar dikdörtgenle, ötekiler daireyle çarpışır */
+const kutular=s=>{const t=T(s),l=t.kut;if(!l)return null;return(Array.isArray(l[0][0])?l[(s.kos||0)%l.length]:l).map(([x,y,w,h])=>[s.x+x*s.olcek*s.yon,s.y-s.zip+y*s.olcek,w*s.olcek,h*s.olcek])};
+const kutuDaire=(l,s)=>{const r=(T(s).r??34)*s.olcek*.9;return l.some(([x,y,w,h])=>Math.hypot(Math.max(0,Math.abs(s.x-x)-w),Math.max(0,Math.abs(s.y-s.zip-y)-h))<r)},kutuKutu=(l,m)=>l.some(a=>m.some(b=>Math.abs(a[0]-b[0])<a[2]+b[2]&&Math.abs(a[1]-b[1])<a[3]+b[3]));
+const degiyor=(a,b)=>{const p=D[a],q=D[b];if(!p||!q||!p.gor||!q.gor)return false;const u=kutular(p),v=kutular(q);if(u||v)return u&&v?kutuKutu(u,v):u?kutuDaire(u,q):kutuDaire(v,p);return!!(Math.hypot(p.x-q.x,(p.y-p.zip-q.y+q.zip)*.9)<(T(p).r??34)*p.olcek+(T(q).r??34)*q.olcek)};
 /* önceki çarpışmanın kodu daha bitmediyse yenisini kaçırma: bitince yeniden bakılır */
 const mesgul=(kim,neye)=>(kisi(kim)?.ws?.blocks?.blocks||[]).some(b=>b.type==='o_degince'&&b.fields.K===ana(neye)&&M.aktif.has(kim+'|'+b.id)),degK=(id,k)=>ikizleri(k).some(q=>q!==id&&degiyor(id,q));
+/* başka yere ışınlanan karakterin eski değmeleri unutulur; yeni yerinde yine değiyorsa yeniden sayılır */
+const ayir=id=>{const s=D[id];if(!s)return;for(const k of s.deg)D[k]?.deg.delete(id);s.deg.clear()};
 function degmeBak(id){if(!D[id])return;const A=ana(id);for(const k in D){if(ana(k)===A)continue;const v=degiyor(id,k),e=D[id].deg.has(k);if(v&&!e){if(mesgul(k,id)||mesgul(id,k))continue;D[id].deg.add(k);D[k].deg.add(id);olay('o_degince',b=>b.fields.K===ana(k),id);if(!D[id])return;if(D[k])olay('o_degince',b=>b.fields.K===A,k)}else if(!v&&e){D[id].deg.delete(k);D[k].deg.delete(id)}}}
 /* değer blokları */
 const vk=(id,v)=>P.degisken?.find(d=>d.id===v)?.kar?id+'|'+v:v;
@@ -70,9 +77,9 @@ const yaz=v=>typeof v==='number'?String(Math.round(v*1000)/1000).replace('.',','
 async function yap(b,id,t){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0)||0;cer=t;
  if(EK.yap[b.type])return EK.yap[b.type]({b,f,s,id,t,N,sn:ms=>sn(ms,t)});
  switch(b.type){
- case'h_yon':s.bas=N();don(s);ciz(id);return sn(12,t);
- case'h_xyap':case'h_xart':s.x=kis((b.type==='h_xart'?s.x:0)+N(),24,456);ciz(id);degmeBak(id);return sn(16,t);
- case'h_yyap':case'h_yart':s.y=kis((b.type==='h_yart'?s.y:0)+N(),...alan());ciz(id);degmeBak(id);return sn(16,t);
+ case'h_yon':s.bas=N();don(s);ciz(id);return kisa(t);
+ case'h_xyap':case'h_xart':s.x=kis((b.type==='h_xart'?s.x:0)+N(),24,456);ciz(id);degmeBak(id);return kisa(t);
+ case'h_yyap':case'h_yart':s.y=kis((b.type==='h_yart'?s.y:0)+N(),...alan());ciz(id);degmeBak(id);return kisa(t);
  case'h_kay':{const x=s.x,y=s.y,X=kis(+deg(b,'X',id,240)||0,24,456),Y=kis(+deg(b,'Y',id,180)||0,...alan());await gecis(kis(N(),.05,30)*1000,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);return}
  case'g_sureli':case'g_dusun':{const m=yaz(deg(b,'S',id,'')),n=b.type==='g_sureli'?N():.9+m.length*.06;window.GOREV?.soz(m);s.soz=b.type==='g_dusun'?'( '+m+' )':m;const kendi=s.soz;ciz(id);await sn(kis(n,0,60)*1000,t);if(s.soz===kendi)s.soz='';ciz(id);return}
  case'g_boyyap':case'g_boyart':s.olcek=kis((b.type==='g_boyart'?s.olcek*100:0)+N(),10,300)/100;ciz(id);degmeBak(id);return sn(16,t);
@@ -108,10 +115,10 @@ async function yap(b,id,t){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0)||
  case'h_ileri':{if(!s.yakin){const h={3:2.1}[f.H]||+f.H||6,r=s.bas*Math.PI/180;s.x=kis(s.x+Math.cos(r)*h,24,456);s.y=kis(s.y+Math.sin(r)*h,...alan());don(s);if(!T(s).nesne&&s.kos===undefined){s.hal='yuru';clearTimeout(s.hz);s.hz=setTimeout(()=>{s.hal='';ciz(id)},260)}ciz(id);degmeBak(id)}return sn(18,t)}
  case'h_sek':{const r=s.bas*Math.PI/180,c=Math.cos(r),d=Math.sin(r),[a0,a1]=alan();let v=0;if(s.x<=26&&c<-.01||s.x>=454&&c>.01){s.bas=180-s.bas;v=1}if(s.y<=a0+2&&d<-.01||s.y>=a1-2&&d>.01){s.bas=-s.bas;v=1}if(v){don(s);ciz(id);window.GOREV?.blok(id,{type:'_sek'})}return}
  case'h_yonel':{const q=f.K==='parmak'?M.parmak:D[f.K];if(q){const x=q.x-s.x,z=q.y-s.y;s.yakin=Math.hypot(x,z)<(f.K==='parmak'?12:4);if(!s.yakin){s.bas=Math.atan2(z,x)*180/Math.PI;don(s);ciz(id)}}return}
- case'h_rast':{const x=s.x,y=s.y,[a0,a1]=alan(),sec=()=>[45+Math.random()*390,Math.max(a0,55)+Math.random()*(a1-Math.max(a0,55)-25)];/* eski yerinden ve ötekilerden uzak bir yer seç */let[X,Y]=sec();for(let i=0;i<25&&(Math.hypot(X-x,Y-y)<110||Object.entries(D).some(([k,q])=>k!==id&&q.gor&&Math.hypot(q.x-X,q.y-Y)<90));i++)[X,Y]=sec();await gecis(s.gor?260:16,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);return}
+ case'h_rast':{const x=s.x,y=s.y,[a0,a1]=alan(),sec=()=>[45+Math.random()*390,Math.max(a0,55)+Math.random()*(a1-Math.max(a0,55)-25)];/* eski yerinden ve ötekilerden uzak bir yer seç */let[X,Y]=sec();for(let i=0;i<25&&(Math.hypot(X-x,Y-y)<110||Object.entries(D).some(([k,q])=>k!==id&&q.gor&&Math.hypot(q.x-X,q.y-Y)<90));i++)[X,Y]=sec();await gecis(s.gor?260:16,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);ayir(id);return}
  case'g_kostum':s.kos=s.kos===undefined?0:(s.kos+1)%(T(s).nesne?T(s).serit:8);ciz(id);return sn(18,t);
  case'g_kostumyap':s.kos=Math.max(0,N()-1)%(T(s).nesne?T(s).serit:8);ciz(id);return sn(18,t);
- case'h_yer':case'h_eve':{const k=kisi(id),x=s.x,y=s.y,X=b.type==='h_eve'?k.x:kis(+deg(b,'X',id,240),24,456),Y=b.type==='h_eve'?k.y:kis(+deg(b,'Y',id,260),40,320);await gecis(450,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);if(b.type==='h_eve'){s.aci=0;s.bas=0;s.olcek=k.boy||1;s.yon=1;ciz(id)}return}
+ case'h_yer':case'h_eve':{const k=kisi(id),x=s.x,y=s.y,X=b.type==='h_eve'?k.x:kis(+deg(b,'X',id,240),24,456),Y=b.type==='h_eve'?k.y:kis(+deg(b,'Y',id,260),40,320);await gecis(450,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);ayir(id);if(b.type==='h_eve'){s.aci=+k.aci||0;s.bas=0;s.olcek=k.boy||1;s.yon=1;ciz(id)}return}
  case'g_soyle':case's_seslendir':{const m=yaz(deg(b,'S',id,''));window.GOREV?.soz(m);s.soz=m;ciz(id);const kendi=m;if(b.type==='g_soyle')await sn(900+m.length*60,t);else{await seslendir(m);if(t.tur!==M.tur)throw new Dur}if(s.soz===kendi)s.soz='';ciz(id);return}
  case'g_dans':s.hal='dans';ciz(id);await sn(1300,t);s.hal='';ciz(id);return;
  case'g_buyu':case'g_kucul':{const a=s.olcek,c=kis(a*(b.type==='g_buyu'?1.3:1/1.3),.35,3);await gecis(300,u=>{s.olcek=a+(c-a)*u;ciz(id)},t);return}
@@ -123,10 +130,10 @@ async function yap(b,id,t){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0)||
  case'k_tekrar':{const n=kis(N(),0,999);for(let i=0;i<n;i++){await dizi(b.inputs?.DO?.block,id,t);await sn(12,t)}return}
  case'k_surekli':for(;;){await dizi(b.inputs?.DO?.block,id,t);await sn(30,t)}
  case'k_haber':olay('o_haber',x=>x.fields.R===f.R);return sn(60,t);
- case'k_eger':if(deg(b,'C',id,false))await dizi(b.inputs?.DO?.block,id,t);return sn(12,t);
- case'k_egerdegil':await dizi(b.inputs?.[deg(b,'C',id,false)?'DO':'EL']?.block,id,t);return sn(12,t);
+ case'k_eger':if(deg(b,'C',id,false))await dizi(b.inputs?.DO?.block,id,t);return kisa(t);
+ case'k_egerdegil':await dizi(b.inputs?.[deg(b,'C',id,false)?'DO':'EL']?.block,id,t);return kisa(t);
  case'k_dur':M.durdur();throw new Dur;
- case'v_yap':M.sayac[vk(id,f.V)]=sayiMi(deg(b,'N',id,0));UYG.sayaclar();return sn(12,t);case'v_artir':M.sayac[vk(id,f.V)]=Math.round(((+M.sayac[vk(id,f.V)]||0)+N())*1000)/1000;UYG.sayaclar();return sn(12,t);
+ case'v_yap':M.sayac[vk(id,f.V)]=sayiMi(deg(b,'N',id,0));UYG.sayaclar();return kisa(t);case'v_artir':M.sayac[vk(id,f.V)]=Math.round(((+M.sayac[vk(id,f.V)]||0)+N())*1000)/1000;UYG.sayaclar();return kisa(t);
  }}
 async function dizi(b,id,t){for(;b;b=b.next?.block){if(b.enabled===false)continue;if(!D[id]||M.kes[id]&&(t.kok||t)!==M.kes[id].tut&&(t.kok||t).no<=M.kes[id].no)throw new Dur;UYG.parla(ana(id),b.id,true);window.GOREV?.blok(ana(id),b);try{await yap(b,id,t)}finally{UYG.parla(ana(id),b.id,false)}window.GOREV?.bak()}}
 let kodNo=0;
