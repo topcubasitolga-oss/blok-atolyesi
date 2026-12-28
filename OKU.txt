@@ -34,3 +34,5 @@ Büyük oyun kipi: “Oyna” ile açılan oyun bütün ekranda oynanır; 3-2-1 
 
 Paylaş: oyunun tamamı bağlantının ve QR kodun içinde gider (js/paylas.js). Sunucu ve üyelik yoktur. Çizilen karakterler küçültülerek yalnızca bağlantıyla, ses kayıtları yalnızca dosyayla gider. Açılan başka proje eskisini silmez, eskisi Projeler penceresinde “Son projelerim” bölümünde durur (en çok 8).
 QR kitaplığı: lib/qrcode.min.js, Kazuhiko Arase, MIT lisansı.
+
+Sınıf sistemi: js/sinif.js. Çocuk sınıf kodu, takma ad ve gizli resimle katılır; ad, soyad, e-posta istenmez. Öğretmen sınıf kodu ve öğretmen anahtarıyla paneline girer. Bilgiler Supabase üzerinde (Frankfurt) durur, tablolar dışarıya kapalıdır, yalnızca sunucu/sinif.sql içindeki işlevlerle ulaşılır. Sınıfa katılmayan çocuktan hiçbir bilgi gitmez.
