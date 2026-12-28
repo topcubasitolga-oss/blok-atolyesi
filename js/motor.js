@@ -133,7 +133,7 @@ async function yap(b,id,t){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0)||
  case'k_eger':if(deg(b,'C',id,false))await dizi(b.inputs?.DO?.block,id,t);return kisa(t);
  case'k_egerdegil':await dizi(b.inputs?.[deg(b,'C',id,false)?'DO':'EL']?.block,id,t);return kisa(t);
  case'k_dur':M.durdur();throw new Dur;
- case'v_yap':M.sayac[vk(id,f.V)]=sayiMi(deg(b,'N',id,0));UYG.sayaclar();return kisa(t);case'v_artir':M.sayac[vk(id,f.V)]=Math.round(((+M.sayac[vk(id,f.V)]||0)+N())*1000)/1000;UYG.sayaclar();return kisa(t);
+ case'v_yap':M.sayac[vk(id,f.V)]=sayiMi(deg(b,'N',id,0));UYG.sayaclar();return kisa(t);case'v_artir':M.sayac[vk(id,f.V)]=Math.round(((+M.sayac[vk(id,f.V)]||0)+N())*1000)/1000;UYG.sayaclar();if(/^(puan|can)$/.test(f.V))window.OYNAT?.puanUc(id,N());return kisa(t);
  }}
 async function dizi(b,id,t){for(;b;b=b.next?.block){if(b.enabled===false)continue;if(!D[id]||M.kes[id]&&(t.kok||t)!==M.kes[id].tut&&(t.kok||t).no<=M.kes[id].no)throw new Dur;UYG.parla(ana(id),b.id,true);window.GOREV?.blok(ana(id),b);try{await yap(b,id,t)}finally{UYG.parla(ana(id),b.id,false)}window.GOREV?.bak()}}
 let kodNo=0;
