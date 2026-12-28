@@ -16,7 +16,7 @@ class Simge{
  paletCiz(){this.sek.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===this.kat));this.tas.innerHTML=Object.entries(B).filter(([t,b])=>b.k===this.kat&&b.lv===1&&(!BLOK.izin||BLOK.izin.includes(t))).map(([t])=>`<div class="yer">${this.tasCiz({b:yeni(t,t==='z_gorunce'?{}:{}),ic:{}},t)}<small>${B[t].kisa}</small></div>`).join('')}
  deger(n){const {b}=n,t=B[b.type],a=Object.entries(t.a||{})[0];if(!a)return'';const[ad,o]=a,g=b.inputs?.[ad];if(o.t!=='sec'&&g?.block)return'<i class="dg">?</i>';
   if(o.t==='num')return`<i class="dg">${String(+g?.shadow?.fields.NUM||0).replace('.',',')}</i>`;if(o.t==='yazi')return`<i class="dg yz">${UYG.kacis(g?.shadow?.fields.TEXT||'')}</i>`;
-  const v=b.fields?.[ad];if(ad==='R')return`<i class="dg rk ${v}"></i>`;const l=(typeof o.o==='function'?o.o():o.o).find(x=>x[1]===v);return`<i class="dg yz">${UYG.kacis(l?.[0]||'?')}</i>`}
+  const v=b.fields?.[ad];if(ad==='R'&&!(P.haber||[]).some(h=>h.id===v))return`<i class="dg rk ${v}"></i>`;const l=(typeof o.o==='function'?o.o():o.o).find(x=>x[1]===v);return`<i class="dg yz">${UYG.kacis(l?.[0]||'?')}</i>`}
  tasCiz(n,palet){const t=B[n.b.type];if(!t)return'';const kilit=t.lv>1&&!palet;return`<div class="blk ${t.hat?'hat':''} ${t.son?'son':''} ${kilit?'kil':''}" ${palet?`data-yeni="${palet}"`:`data-id="${n.b.id}"`} style="--r:${KAT[t.k].r}" role="button" tabindex="0" title="${UYG.kacis(t.kisa||'')}">${simge(t.i)}${kilit?`<i class="dg yz">${UYG.kacis(t.kisa)}</i>`:this.deger(n)}</div>`}
  zincirCiz(l,yol){return l.map((n,i)=>{const t=B[n.b.type],y=`${yol}.${i}`;const yv=`<b class="yuva" data-y="${yol}" data-i="${i}"></b>`;
    if(!t?.ic)return yv+this.tasCiz(n);return yv+`<div class="kap" data-kap="${n.b.id}" style="--r:${KAT[t.k].r}">${this.tasCiz(n)}${t.ic.map(d=>`<div class="ici">${this.zincirCiz(n.ic[d],y+'.'+d)}</div>`).join('')}</div>`}).join('')+`<b class="yuva" data-y="${yol}" data-i="${l.length}"></b>`}
@@ -39,7 +39,7 @@ class Simge{
  icinde(l,id){return l.some(n=>n.b.id===id||Object.values(n.ic).some(k=>this.icinde(k,id)))}
  ekleSona(g){const s=this.dizi.at(-1)?.l;if(!s||B[g[0].b.type].hat||B[s.at(-1)?.b.type]?.son)this.dizi.push({l:g});else s.push(...g);this.kaydet();this.sat.scrollTop=1e6}
  dokun(id,el){const r=this.bul(id);if(!r)return;const b=r.n.b,t=B[b.type];if(t.lv>1)return UYG.bildir('Bu blok üst seviyede yapılmış. Değiştirmek için Blok ya da İleri seviyeye geç.');
-  const a=Object.entries(t.a||{})[0];if(!a){if(t.hat)MOTOR.tek(kur(r.l),this.kid);return}const[ad,o]=a;if(o.t!=='sec'&&b.inputs?.[ad]?.block)return UYG.bildir('Bu değer İleri seviyede bir blokla hesaplanıyor.');
+  const a=Object.entries(t.a||{})[0];if(!a){if(t.hat)MOTOR.tek(kur(r.l),this.kid);return}const[ad,o]=a;if(b.type==='s_ses')return UYG.sesSec(b.fields.F,v=>{const q=this.bul(id).n.b;q.fields={...q.fields,F:v};this.kaydet()});if(o.t!=='sec'&&b.inputs?.[ad]?.block)return UYG.bildir('Bu değer İleri seviyede bir blokla hesaplanıyor.');
   UYG.deger(el,o,o.t==='num'?+b.inputs[ad].shadow.fields.NUM:o.t==='yazi'?b.inputs[ad].shadow.fields.TEXT:b.fields[ad],v=>{const q=this.bul(id).n.b;if(o.t==='sec')q.fields={...q.fields,[ad]:v};else q.inputs={...q.inputs,[ad]:{shadow:{...q.inputs[ad].shadow,fields:o.t==='num'?{NUM:v}:{TEXT:v}}}};this.kaydet()},ad)}
  parla(id,v){this.sat.querySelector(`[data-id="${id}"]`)?.classList.toggle('parla',v)}
 }

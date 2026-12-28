@@ -11,8 +11,10 @@ Açılışta üç seçenek çıkar:
   ne yapacağız, nasıl çalışır, ipucu, nereye koyacağım, kodu göster.
 - Yolculuğa çık: Türkiye'nin tarihi yerlerinde 8 bölüm, 43 görev.
 - Serbest çalış: boş kod sayfası ve boş sahne.
-- Hazır listeler: 137 karakter ve eşya, 39 sahne. Harfler (29) ve rakamlar (10) listeden tek tek seçilir.
+- Hazır listeler: 237 karakter ve eşya, 65 sahne, 120 ses. 176 blok. Harfler (29) ve rakamlar (10) listeden tek tek seçilir.
 - Üç seviye: Simge (resimli bloklar), Blok (yazılı temel bloklar), İleri (bütün bloklar).
+  Müzik, Kamera ve Dil (konuşma sesi, çeviri) blokları Blok ve İleri seviyelerindedir. Kamera ve mikrofon yalnız izinle açılır; görüntü ve ses cihazdan çıkmaz. Çeviri, içindeki küçük sözlükle çalışır (çevrimdışı).
+  "Kostüm" düğmesi karakterin bütün kostümlerini gösterir ve yeni kostüm çizdirir. "Kopyala" karakteri kodlarıyla çoğaltır.
   Değişken, liste ve fonksiyon oluşturma İleri seviyesindedir. Simge ekranındaki "Daha fazla blok" düğmesi de oraya götürür.
 - İkiz blokları (Scratch'teki klon), kalem, soru sorma, algılama ve metin işlemleri İleri seviyesindedir.
 - Sesli anlatım: görev yönergelerini ve blokları Piko sesi okur. "Kendiliğinden oku" kutusuyla kapatılır.
