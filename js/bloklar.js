@@ -13,7 +13,8 @@ const KOZ=[['renk','kh'],['doygunluk','ks'],['parlaklık','kv'],['saydamlık','k
 const ikizler=()=>[['kendimin','ben'],...digerleri().filter(x=>x[1]!=='yok')];
 const HIZ=[['yavaş','3'],['orta','6'],['hızlı','10']],TUS=[['sağ ok','sag'],['sol ok','sol'],['yukarı ok','yukari'],['aşağı ok','asagi'],['boşluk','bosluk'],['herhangi bir','herhangi'],...[...'abcçdefgğhıijklmnoöprsştuüvyzxwq'].map(h=>[h,{ç:'cc',ğ:'gg',ı:'ii',ö:'oo',ş:'ss',ü:'uu'}[h]||h]),...[...'0123456789'].map(h=>[h,h])],hedefler=()=>[['parmağım','parmak'],...digerleri().filter(x=>x[1]!=='yok')];
 const sahneler=()=>{const s=(window.P?.sahneler||[]).map(k=>[CIZIM.sahneAd(k),k]);return s.length?s:[['sahne','beyaz']]};
-const siniflar=()=>{const s=(window.P?.zeka.siniflar||[]).map(c=>[c.ad||'adsız',c.id]);return s.length?s:[['öğretilmedi','yok']]};
+const VUCUT=[['burnum','0'],['sol elim','9'],['sağ elim','10'],['sol dirseğim','7'],['sağ dirseğim','8'],['sol omzum','5'],['sağ omzum','6'],['sol dizim','13'],['sağ dizim','14'],['sol ayağım','15'],['sağ ayağım','16']];
+const siniflar=()=>{const s=(window.P?.zeka.siniflar||[]).filter(c=>!c.bos&&(c.ad||!c.tur||c.ornek?.length)).map(c=>[c.ad||'adsız',c.id]);return s.length?s:[['öğretilmedi','yok']]};
 const kayitlar=()=>{const s=(window.P?.kayit||[]).map(k=>[k.ad,k.id]);return s.length?s:[['kayıt yok','yok']]};
 const digerleri=()=>{const s=(window.P?.karakterler||[]).filter(k=>k.id!==window.P.secili).map(k=>[k.ad,k.id]);return s.length?s:[['kimse','yok']]};
 const ETKI=[['renk','renk'],['parlaklık','parlak'],['saydamlık','saydam'],['balık gözü','balik'],['girdap','girdap'],['piksel','piksel'],['mozaik','mozaik']];
@@ -107,11 +108,15 @@ const B={
  k_klonsil:{k:'kontrol',lv:3,m:'bu ikizi sil',i:'gizle',son:1,kisa:'ikizi sil'},
  k_hizli:{k:'kontrol',lv:3,m:'{F} çalış',i:'hiz',a:{F:sec([['çok hızlı','hizli'],['normal hızda','normal']])},kisa:'hızlı kip'},
  k_dur:{k:'kontrol',lv:3,m:'her şeyi durdur',i:'dur',son:1,kisa:'durdur'},
- z_gorunce:{k:'zeka',lv:1,m:'yapay zekâ {Z} görünce',hat:1,i:'goz',a:{Z:sec(siniflar)},kisa:'görünce'},
+ z_gorunce:{k:'zeka',lv:1,m:'yapay zekâ {Z} tanıyınca',hat:1,i:'goz',a:{Z:sec(siniflar)},kisa:'tanıyınca'},
  z_tanimayinca:{k:'zeka',lv:1,m:'yapay zekâ tanıyamayınca',hat:1,i:'soru',kisa:'tanıyamayınca'},
- z_gordumu:{k:'zeka',lv:3,m:'son gördüğün {Z} mı?',i:'goz',a:{Z:sec(siniflar)},c:'kosul'},
+ z_gordumu:{k:'zeka',lv:3,m:'şu an tanıdığın {Z} mı?',i:'goz',a:{Z:sec(siniflar)},c:'kosul'},
+ z_yuzde:{k:'zeka',lv:3,m:'{Z} yüzde kaç',i:'goz',a:{Z:sec(siniflar)},c:'sayi'},
+ z_vucutgit:{k:'zeka',lv:2,m:'{P} neredeyse oraya git',i:'yer',a:{P:sec(VUCUT)},kisa:'vücudumu izle'},
+ z_vucut:{k:'zeka',lv:3,m:'{P} yerim, {E}',i:'yer',a:{P:sec(VUCUT),E:sec([['yatay','x'],['dikey','y']])},c:'sayi'},
+ z_calis:{k:'zeka',lv:3,m:'yapay zekâyı {F}',i:'goz',a:{F:sec([['aç','ac'],['kapat','kapat']])},kisa:'aç, kapat'},
  z_eminlik:{k:'zeka',lv:3,m:'ne kadar emin (%)',i:'goz',c:'sayi'},
- z_adi:{k:'zeka',lv:3,m:'son gördüğünün adı',i:'goz',c:'yazi'},
+ z_adi:{k:'zeka',lv:3,m:'son tanıdığının adı',i:'goz',c:'yazi'},
  a_sor:{k:'algi',lv:2,m:'{S} diye sor ve cevabı bekle',i:'soru',a:{S:yz('Adın ne?')},kisa:'sor'},
  a_cevap:{k:'algi',lv:2,m:'cevap',c:'her'},
  a_tus:{k:'algi',lv:3,m:'{T} tuşu basılı mı?',a:{T:sec(TUS)},c:'kosul'},

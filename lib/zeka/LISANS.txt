@@ -1,0 +1,5 @@
+Bu klasördeki dosyalar açık kaynaklıdır ve ticari kullanıma izin verir.
+tf.js     TensorFlow.js 4.22.0, Google. Apache License 2.0.
+nesne.js  MobileNet V2 0.35 (ImageNet), Google. Apache License 2.0. Keras aktarımı: JonathanCMitchell/mobilenet_v2_keras (MIT). Ağırlıklar 8 bite indirildi.
+durus.js  MoveNet SinglePose Lightning, Google. Apache License 2.0. Paket: @vladmandic/human-models (MIT). Ağırlıkların bir bölümü 8 bite indirildi.
+Apache License 2.0 metni: https://www.apache.org/licenses/LICENSE-2.0

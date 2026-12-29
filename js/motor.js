@@ -60,7 +60,7 @@ const vk=(id,v)=>P.degisken?.find(d=>d.id===v)?.kar?id+'|'+v:v;
 const kucuk=v=>String(v).trim().toLocaleLowerCase('tr'),sayiMi=v=>typeof v==='string'&&v.trim()!==''&&!isNaN(+v.replace(',','.'))?+v.replace(',','.'):v;
 function deg(b,ad,id,yok){const g=b.inputs?.[ad],x=g?.block||g?.shadow;if(!x)return yok;const f=x.fields||{},s=(a,y)=>deg(x,a,id,y);
  if(EK.deg[x.type])return EK.deg[x.type]({f,id,s,cer});
- switch(x.type){case'sayi':return+f.NUM;case'metin':return f.TEXT;case'z_gordumu':return M.gorulen===f.Z;case'z_eminlik':return M.emin;case'z_adi':return P.zeka.siniflar.find(c=>c.id===M.gorulen)?.ad||'bilmiyorum';
+ switch(x.type){case'sayi':return+f.NUM;case'metin':return f.TEXT;case'z_gordumu':{const c=P.zeka.siniflar.find(q=>q.id===f.Z);return c?.tur?M.zek?.[c.tur]?.id===f.Z:M.gorulen===f.Z}case'z_yuzde':{const c=P.zeka.siniflar.find(q=>q.id===f.Z);return Math.round((c?.tur?M.zek?.[c.tur]?.ol?.[f.Z]:M.sonOl?.[f.Z]||0)*100)||0}case'z_vucut':{const k=M.vucut?.[+f.P];if(k&&k[2]>.2)(M.vson??={})[f.P]=k;const q=M.vson?.[f.P];return q?Math.round(f.E==='x'?kis(q[0],0,1)*480:kis(q[1],0,1)*360):f.E==='x'?240:180}case'z_eminlik':return M.emin;case'z_adi':return P.zeka.siniflar.find(c=>c.id===M.gorulen)?.ad||'bilmiyorum';
  case'm_kiyas':{const x1=s('A',0),y1=s('B',0),a=+x1,c=+y1,sy=x1!==''&&y1!==''&&!isNaN(a)&&!isNaN(c);if(!sy){const q=kucuk(x1).localeCompare(kucuk(y1),'tr');return f.F==='b'?q>0:f.F==='k'?q<0:q===0}return f.F==='b'?a>c:f.F==='k'?a<c:a===c}case'm_ve':return f.F==='ve'?!!(s('A')&&s('B')):!!(s('A')||s('B'));case'm_degil':return!s('A');case'm_degiyor':return degK(id,f.K);
  case'h_x':return Math.round(D[id].x);case'h_y':return Math.round(D[id].y);case'h_b':return Math.round(((D[id].bas%360)+360)%360);case'g_boy':return Math.round(D[id].olcek*100);case'g_kosno':return(D[id].kos||0)+1;case'g_sahad':return CIZIM.sahneAd(M.sahne);
  case'a_cevap':return M.cevap??'';case'a_tus':return f.T==='herhangi'?basili.size>0:basili.has(f.T);case'a_parmak':{const q=D[id];return Math.hypot(M.parmak.x-q.x,M.parmak.y-q.y)<40*q.olcek}case'a_kenar':{const q=D[id],[a0,a1]=alan();return q.x<=27||q.x>=453||q.y<=a0+3||q.y>=a1-3}
@@ -91,6 +91,8 @@ async function yap(b,id,t,zn){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0
  case'g_arka':s.one=0;for(const k in D)if(k!==id&&!D[k].one){D[k].one=1;ciz(k)}ciz(id);return sn(12,t);
  case's_ince':M.ince={ince:1.5,normal:1,kalin:.67}[f.F];return sn(12,t);
  case'h_stil':s.stil=f.F;if(f.F==='yok'){s.yon=1;s.aci=0}don(s);ciz(id);return sn(12,t);
+ case'z_vucutgit':{const k=M.vucut?.[+f.P];if(k&&k[2]>.2){const X=kis(kis(k[0],0,1)*480,24,456),Y=kis(kis(k[1],0,1)*360,...alan());s.x+=(X-s.x)*.55;s.y+=(Y-s.y)*.55;ciz(id);degmeBak(id)}return sn(30,t)}
+ case'z_calis':if(f.F==='ac')window.OGREN?.basla(true);else window.OGREN?.dur();return sn(16,t);
  case'h_git':case'h_kaygit':{const q=f.K==='parmak'?M.parmak:D[f.K];if(!q)return sn(16,t);const x=s.x,y=s.y,X=kis(q.x,24,456),Y=kis(q.y,...alan());await gecis(b.type==='h_git'?16:kis(N(),.05,30)*1000,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);return}
  case'k_durbu':throw new Dur;case'k_durobur':M.kes[id]={tut:t.kok||t,no:kodNo};return sn(12,t);
  case'g_one':s.one=(M.one=(M.one||1)+1);ciz(id);return sn(12,t);
@@ -152,12 +154,14 @@ function tusBas(t,v){if(!v)return basili.delete(t);if(basili.has(t))return;basil
 addEventListener('keydown',e=>{const t=TU[e.key];if(!t||!M.calisiyor||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||!tusVar())return;e.preventDefault();e.stopPropagation();tusBas(t,1)},true);
 addEventListener('keyup',e=>TU[e.key]&&tusBas(TU[e.key],0),true);addEventListener('blur',()=>basili.clear());
 Object.assign(M,{D,ciz,ton,cikis,sustur,deg,olay,don,alan,degmeBak,yaz,tusBas,tusVar,parmak:{x:240,y:180},ilkDurum,SES,ses:ac,
- hazirla(){M.tur++;M.aktif.clear();M.sayac={};M.liste={};M.kes={};M.gizli=new Set;M.cevap='';M.duzey=1;M.ince=1;M.saat=performance.now();kalemSil();EK.sifirla();UYG.sorKapat();M.gorulen=null;M.emin=0;window.speechSynthesis?.cancel();ilkDurum();UYG.parlaSil();M.sahne=P.sahne;UYG.sahneGoster(P.sahne);UYG.sayaclar();window.GOREV?.sifirla();P.karakterler.forEach(k=>ciz(k.id))},
- basla(){ac();M.hazirla();M.calisiyor=true;P.karakterler.forEach(k=>ciz(k.id));const n=olay('o_basla');UYG.durumYaz();return n},
- durdur(){if(M.calisiyor)sustur();EK.bitir();M.calisiyor=false;M.tur++;M.aktif.clear();UYG.sorKapat();for(const k of [...KL.keys()])klonSil(k);window.speechSynthesis?.cancel();for(const k in D){D[k].hal='';D[k].soz='';D[k].zip=0;ciz(k)}UYG.parlaSil();UYG.durumYaz()},
+ hazirla(){M.tur++;M.aktif.clear();M.sayac={};M.liste={};M.kes={};M.gizli=new Set;M.cevap='';M.duzey=1;M.ince=1;M.saat=performance.now();kalemSil();EK.sifirla();UYG.sorKapat();M.gorulen=null;M.emin=0;M.zek={};M.vucut=null;M.vson={};window.speechSynthesis?.cancel();ilkDurum();UYG.parlaSil();M.sahne=P.sahne;UYG.sahneGoster(P.sahne);UYG.sayaclar();window.GOREV?.sifirla();P.karakterler.forEach(k=>ciz(k.id))},
+ basla(){ac();M.hazirla();M.calisiyor=true;P.karakterler.forEach(k=>ciz(k.id));const n=olay('o_basla');UYG.durumYaz();window.OGREN?.basla();return n},
+ durdur(){window.OGREN?.dur();if(M.calisiyor)sustur();EK.bitir();M.calisiyor=false;M.tur++;M.aktif.clear();UYG.sorKapat();for(const k of [...KL.keys()])klonSil(k);window.speechSynthesis?.cancel();for(const k in D){D[k].hal='';D[k].soz='';D[k].zip=0;ciz(k)}UYG.parlaSil();UYG.durumYaz()},
  dokun(id){if(!M.calisiyor){ac();M.calisiyor=true}const n=olay('o_dokun',undefined,id);UYG.durumYaz();return n},
  tek(b,id){ac();M.calisiyor=true;if(b.type.startsWith('z_')&&b.fields)M.gorulen=b.fields.Z;baslat(b,id);UYG.durumYaz()},
- gordu(s){ac();M.gorulen=s.id;M.emin=s.emin;if(!M.calisiyor)M.calisiyor=true;const n=s.id?olay('z_gorunce',b=>b.fields.Z===s.id):olay('z_tanimayinca');UYG.durumYaz();return n}
+ /* kamera ve mikrofon: tanınan şey değişince olay çalışır */
+ algila(s){if(!M.calisiyor)return;if(s.id||s.tur!=='ses')M.gorulen=s.id;M.emin=s.emin;if(s.olay)s.id?olay('z_gorunce',b=>b.fields.Z===s.id):olay('z_tanimayinca')},
+ gordu(s){ac();M.gorulen=s.id;M.emin=s.emin;M.sonOl=s.ol;if(!M.calisiyor)M.calisiyor=true;const n=s.id?olay('z_gorunce',b=>b.fields.Z===s.id):olay('z_tanimayinca');UYG.durumYaz();return n}
 });
 window.MOTOR=M;
 })();
