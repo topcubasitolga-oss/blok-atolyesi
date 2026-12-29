@@ -72,9 +72,13 @@ function deg(b,ad,id,yok){const g=b.inputs?.[ad],x=g?.block||g?.shadow;if(!x)ret
  case'm_islem':{const a=+s('A',0),c=+s('B',0);return f.F==='t'?a+c:f.F==='c'?a-c:f.F==='p'?a*c:c?Math.round(a/c*100)/100:0}case'm_rastgele':{const a=+s('A',1),c=+s('B',6),lo=Math.min(a,c),hi=Math.max(a,c);return Math.floor(lo+Math.random()*(hi-lo+1))}case'v_deger':return M.sayac[vk(id,f.V)]??0}return yok}
 function seslendir(m){return new Promise(r=>{const y=window.speechSynthesis;const bitir=setTimeout(r,(900+m.length*85)*M.hiz);if(M.hiz<1)return;if(!y)return;const h=y.getVoices(),dl=M.dil||'tr',tr=h.find(v=>v.lang.toLowerCase().startsWith(dl));if(!tr){if(h.length||M.sesUyari===undefined)M.sesUyari??=(setTimeout(()=>!y.getVoices().some(v=>/^tr/i.test(v.lang))&&UYG.bildir('Bu cihazda Türkçe ses yok. Sözler balonda yazılı görünür.'),400),1);if(h.length)return}
  const u=new SpeechSynthesisUtterance(m);u.lang={tr:'tr-TR',en:'en-US',de:'de-DE',fr:'fr-FR',es:'es-ES',ar:'ar-SA'}[dl];if(tr)u.voice=tr;const kn={ince:[1,1.8],kalin:[.9,.5],hizli:[1.5,1.2],yavas:[.6,1],dev:[.65,.1],civciv:[1.35,2]}[M.konus]||[.95,1.15];u.rate=kn[0];u.pitch=kn[1];u.onend=()=>{clearTimeout(bitir);r()};y.speak(u)})}
-async function yuru(id,dx,dy,n,t){const s=D[id];if(dx){s.yon=Math.sign(dx);s.bas=dx>0?0:180}s.hal=dx?'yuru':'suzul';n=kis(n,0,20);for(let i=0;i<n;i++){const x=s.x,y=s.y,X=kis(x+dx*ADIM,24,456),Y=dy?kis(y+dy*ADIM,...alan()):y;dx&&toz(id,2);await gecis(300*s.hiz,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t)}s.hal='';ciz(id);if(!n)await sn(16,t)}
+/* kenardan dönünce, aynı sıradaki sağa/sola (yukarı/aşağı) blokları ters yöne yürür: çocuk "sağa yürü + kenardan dön" yazınca takılmasın.
+   Sırada iki yön birden varsa ya da yürüme "eğer"in içindeyse dokunulmaz, tuşla yönetme bozulmaz. */
+const tersMi=(t,b)=>(t.kok||t).ters?.has(b.id)?-1:1,
+ tersle=(t,zn,a,c)=>{const l=[];for(let q=zn;q;q=q.next?.block)if(q.enabled!==false&&(q.type===a||q.type===c))l.push(q);if(!l.length||l.some(q=>q.type!==l[0].type))return false;const T=(t.kok||t).ters??=new Set;l.forEach(q=>T.has(q.id)?T.delete(q.id):T.add(q.id));return true};
+async function yuru(id,dx,dy,n,t){const s=D[id];s.dik=dy;if(dx){s.yon=Math.sign(dx);s.bas=dx>0?0:180}s.hal=dx?'yuru':'suzul';n=kis(n,0,20);for(let i=0;i<n;i++){const x=s.x,y=s.y,X=kis(x+dx*ADIM,24,456),Y=dy?kis(y+dy*ADIM,...alan()):y;dx&&toz(id,2);await gecis(300*s.hiz,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t)}s.hal='';ciz(id);if(!n)await sn(16,t)}
 const yaz=v=>typeof v==='number'?String(Math.round(v*1000)/1000).replace('.',','):String(v);
-async function yap(b,id,t){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0)||0;cer=t;
+async function yap(b,id,t,zn){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0)||0;cer=t;
  if(EK.yap[b.type])return EK.yap[b.type]({b,f,s,id,t,N,sn:ms=>sn(ms,t)});
  switch(b.type){
  case'h_yon':s.bas=N();don(s);ciz(id);return kisa(t);
@@ -108,12 +112,12 @@ async function yap(b,id,t){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0)||
   if(!ts){UYG.bildir('Bu fonksiyonun “tanımla” bloğu yok. Fonksiyonlar bölümünden ekle.');return sn(300,t)}if((t.der||0)>150){UYG.bildir('Fonksiyon kendini çok fazla çağırdı.');M.durdur();throw new Dur}
   UYG.parla(ana(id),ts.id,true);try{await dizi(ts.next?.block,id,{tur:t.tur,kok:t.kok||t,par,par2,par3,der:(t.der||0)+1})}finally{UYG.parla(ana(id),ts.id,false)}return sn(4,t)}
  case'c_indir':s.kalem=1;ciz(id);return sn(12,t);case'c_kaldir':s.kalem=0;ciz(id);return sn(12,t);case'c_renk':s.krenk=f.F;s.kozel=undefined;s.kh=undefined;return sn(8,t);case'c_kalin':s.kalin=kis(N(),1,60);return sn(8,t);case'c_sil':kalemSil();return sn(12,t);case'c_damga':damga(s);return sn(40,t);
- case'h_sag':{const n=N();return yuru(id,n<0?-1:1,0,Math.abs(n),t)}case'h_sol':{const n=N();return yuru(id,n<0?1:-1,0,Math.abs(n),t)}case'h_yukari':return yuru(id,0,-1,N(),t);case'h_asagi':return yuru(id,0,1,N(),t);
+ case'h_sag':case'h_sol':{const n=N();return yuru(id,(b.type==='h_sag'?1:-1)*(n<0?-1:1)*tersMi(t,b),0,Math.abs(n),t)}case'h_yukari':case'h_asagi':return yuru(id,0,(b.type==='h_asagi'?1:-1)*tersMi(t,b),N(),t);
  case'h_zipla':{const n=kis(N(),0,20);for(let i=0;i<n;i++){SES.hop();await gecis(600,u=>{s.zip=Math.sin(u*Math.PI)*62;ciz(id)},t);s.zip=0;toz(id,6,1.8)}ciz(id);return}
  case'h_don':{const a=s.aci,n=N();await gecis(420,u=>{s.aci=a+n*u;ciz(id)},t);s.bas+=n;return}
  case'h_hiz':s.hiz=+f.H||1;return sn(12,t);
  case'h_ileri':{if(!s.yakin){const h={3:2.1}[f.H]||+f.H||6,r=s.bas*Math.PI/180;s.x=kis(s.x+Math.cos(r)*h,24,456);s.y=kis(s.y+Math.sin(r)*h,...alan());don(s);if(!T(s).nesne&&s.kos===undefined){s.hal='yuru';clearTimeout(s.hz);s.hz=setTimeout(()=>{s.hal='';ciz(id)},260)}ciz(id);degmeBak(id)}return sn(18,t)}
- case'h_sek':{const r=s.bas*Math.PI/180,c=Math.cos(r),d=Math.sin(r),[a0,a1]=alan();let v=0;if(s.x<=26&&c<-.01||s.x>=454&&c>.01){s.bas=180-s.bas;v=1}if(s.y<=a0+2&&d<-.01||s.y>=a1-2&&d>.01){s.bas=-s.bas;v=1}if(v){don(s);ciz(id);window.GOREV?.blok(id,{type:'_sek'})}return}
+ case'h_sek':{const r=s.bas*Math.PI/180,c=Math.cos(r),d=Math.sin(r),[a0,a1]=alan();let v=0;if(s.x<=26&&c<-.01||s.x>=454&&c>.01){s.bas=180-s.bas;v=1;tersle(t,zn,'h_sag','h_sol')}if(s.y<=a0+2&&d<-.01||s.y>=a1-2&&d>.01){s.bas=-s.bas;v=1}if(s.dik&&(s.dik<0?s.y<=a0+2:s.y>=a1-2)&&tersle(t,zn,'h_yukari','h_asagi')){s.dik=0;v=1}if(v){don(s);ciz(id);window.GOREV?.blok(id,{type:'_sek'})}return}
  case'h_yonel':{const q=f.K==='parmak'?M.parmak:D[f.K];if(q){const x=q.x-s.x,z=q.y-s.y;s.yakin=Math.hypot(x,z)<(f.K==='parmak'?12:4);if(!s.yakin){s.bas=Math.atan2(z,x)*180/Math.PI;don(s);ciz(id)}}return}
  case'h_rast':{const x=s.x,y=s.y,[a0,a1]=alan(),sec=()=>[45+Math.random()*390,Math.max(a0,55)+Math.random()*(a1-Math.max(a0,55)-25)];/* eski yerinden ve ötekilerden uzak bir yer seç */let[X,Y]=sec();for(let i=0;i<25&&(Math.hypot(X-x,Y-y)<110||Object.entries(D).some(([k,q])=>k!==id&&q.gor&&Math.hypot(q.x-X,q.y-Y)<90));i++)[X,Y]=sec();await gecis(s.gor?260:16,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);ayir(id);return}
  case'g_kostum':s.kos=s.kos===undefined?0:(s.kos+1)%(T(s).nesne?T(s).serit:8);ciz(id);return sn(18,t);
@@ -135,7 +139,7 @@ async function yap(b,id,t){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0)||
  case'k_dur':M.durdur();throw new Dur;
  case'v_yap':M.sayac[vk(id,f.V)]=sayiMi(deg(b,'N',id,0));UYG.sayaclar();return kisa(t);case'v_artir':M.sayac[vk(id,f.V)]=Math.round(((+M.sayac[vk(id,f.V)]||0)+N())*1000)/1000;UYG.sayaclar();if(/^(puan|can)$/.test(f.V))window.OYNAT?.puanUc(id,N());return kisa(t);
  }}
-async function dizi(b,id,t){for(;b;b=b.next?.block){if(b.enabled===false)continue;if(!D[id]||M.kes[id]&&(t.kok||t)!==M.kes[id].tut&&(t.kok||t).no<=M.kes[id].no)throw new Dur;UYG.parla(ana(id),b.id,true);window.GOREV?.blok(ana(id),b);try{await yap(b,id,t)}finally{UYG.parla(ana(id),b.id,false)}window.GOREV?.bak()}}
+async function dizi(b,id,t){const zn=b;for(;b;b=b.next?.block){if(b.enabled===false)continue;if(!D[id]||M.kes[id]&&(t.kok||t)!==M.kes[id].tut&&(t.kok||t).no<=M.kes[id].no)throw new Dur;UYG.parla(ana(id),b.id,true);window.GOREV?.blok(ana(id),b);try{await yap(b,id,t,zn)}finally{UYG.parla(ana(id),b.id,false)}window.GOREV?.bak()}}
 let kodNo=0;
 function baslat(b,id){const k=id+'|'+b.id,t={tur:M.tur,no:++kodNo};/* aynı olay yeniden gelirse eskisi bitene kadar yenisi başlamaz */
  if(M.aktif.has(k))return;M.aktif.set(k,1);UYG.parla(ana(id),b.id,true);window.GOREV?.blok(ana(id),b);return dizi(b.next?.block,id,t).catch(e=>{if(!(e instanceof Dur)&&D[id])console.error(e)}).finally(()=>{UYG.parla(ana(id),b.id,false);if(t.tur===M.tur){M.aktif.delete(k);UYG.durumYaz();if(!M.aktif.size)window.GOREV?.bosta()}})}
