@@ -11,7 +11,7 @@ const LIS=()=>{const s=(window.P?.liste||[]).map(d=>[d.ad,d.id]);return s.length
 const NOTA=[['do','262'],['re','294'],['mi','330'],['fa','349'],['sol','392'],['la','440'],['si','494'],['ince do','523']],KRENK=[['kırmızı','e03a2f'],['turuncu','f0742b'],['sarı','f5b301'],['yeşil','2f9a45'],['mavi','2563c9'],['mor','7b46b5'],['pembe','e86aa6'],['siyah','1d2433'],['beyaz','ffffff']];
 const KOZ=[['renk','kh'],['doygunluk','ks'],['parlaklık','kv'],['saydamlık','ka']];
 const ikizler=()=>[['kendimin','ben'],...digerleri().filter(x=>x[1]!=='yok')];
-const HIZ=[['yavaş','3'],['orta','6'],['hızlı','10']],TUS=[['sağ ok','sag'],['sol ok','sol'],['yukarı ok','yukari'],['aşağı ok','asagi'],['boşluk','bosluk'],['herhangi bir','herhangi'],...[...'abcçdefgğhıijklmnoöprsştuüvyzxwq'].map(h=>[h,{ç:'cc',ğ:'gg',ı:'ii',ö:'oo',ş:'ss',ü:'uu'}[h]||h]),...[...'0123456789'].map(h=>[h,h])],hedefler=()=>[['parmağım','parmak'],...digerleri().filter(x=>x[1]!=='yok')];
+const HIZ=[['yavaş','3'],['orta','6'],['hızlı','10']],TUS=[['sağ ok','sag'],['sol ok','sol'],['yukarı ok','yukari'],['aşağı ok','asagi'],['boşluk','bosluk'],['herhangi bir','herhangi'],...[...'abcçdefgğhıijklmnoöprsştuüvyzxwq'].map(h=>[h,{ç:'cc',ğ:'gg',ı:'ii',ö:'oo',ş:'ss',ü:'uu'}[h]||h]),...[...'0123456789'].map(h=>[h,h])],hedefler=()=>[['fare imleci','parmak'],...digerleri().filter(x=>x[1]!=='yok')];
 const sahneler=()=>{const s=(window.P?.sahneler||[]).map(k=>[CIZIM.sahneAd(k),k]);return s.length?s:[['sahne','beyaz']]};
 const VUCUT=[['burnum','0'],['sol elim','9'],['sağ elim','10'],['sol dirseğim','7'],['sağ dirseğim','8'],['sol omzum','5'],['sağ omzum','6'],['sol dizim','13'],['sağ dizim','14'],['sol ayağım','15'],['sağ ayağım','16']];
 const siniflar=()=>{const s=(window.P?.zeka.siniflar||[]).filter(c=>!c.bos&&(c.ad||!c.tur||c.ornek?.length)).map(c=>[c.ad||'adsız',c.id]);return s.length?s:[['öğretilmedi','yok']]};
@@ -120,11 +120,11 @@ const B={
  a_sor:{k:'algi',lv:2,m:'{S} diye sor ve cevabı bekle',i:'soru',a:{S:yz('Adın ne?')},kisa:'sor'},
  a_cevap:{k:'algi',lv:2,m:'cevap',c:'her'},
  a_tus:{k:'algi',lv:3,m:'{T} tuşu basılı mı?',a:{T:sec(TUS)},c:'kosul'},
- a_parmak:{k:'algi',lv:3,m:'parmak bana değiyor mu?',c:'kosul'},
+ a_parmak:{k:'algi',lv:3,m:'fare imleci bana değiyor mu?',c:'kosul'},
  a_kenar:{k:'algi',lv:3,m:'kenara değiyor muyum?',c:'kosul'},
  a_renk:{k:'algi',lv:3,m:'{R} renge değiyor muyum?',a:{R:sec(RENKLER)},c:'kosul'},
  a_renkrenk:{k:'algi',lv:3,m:'{A} yerim {R} renge değiyor mu?',a:{A:sec(RENKLER),R:sec(RENKLER)},c:'kosul'},
- a_basili:{k:'algi',lv:3,m:'parmak basılı mı?',c:'kosul'},
+ a_basili:{k:'algi',lv:3,m:'fare basılı mı?',c:'kosul'},
  a_suruk:{k:'algi',lv:3,m:'çalışırken beni sürüklemek {F}',i:'dokun',a:{F:sec([['serbest olsun','evet'],['kapalı olsun','hayir']])},kisa:'sürükleme'},
  a_sesy:{k:'algi',lv:3,m:'ses yüksekliği',c:'sayi'},
  a_ozellik:{k:'algi',lv:3,m:'{K} karakterinin {F}',a:{K:sec(digerleri),F:sec([['yatay yeri','x'],['dikey yeri','y'],['yönü','yon'],['boyu','boy'],['kostüm numarası','kos'],['adı','ad']])},c:'her'},
@@ -132,8 +132,8 @@ const B={
  a_ad:{k:'algi',lv:3,m:'oyuncunun adı',c:'yazi'},
  a_cev:{k:'algi',lv:3,m:'internet var mı?',c:'kosul'},
  a_uzak:{k:'algi',lv:3,m:'{K} ile aramdaki uzaklık',a:{K:sec(hedefler)},c:'sayi'},
- a_px:{k:'algi',lv:3,m:'parmağın yatay yeri',c:'sayi'},
- a_py:{k:'algi',lv:3,m:'parmağın dikey yeri',c:'sayi'},
+ a_px:{k:'algi',lv:3,m:'fare imlecinin yatay yeri',c:'sayi'},
+ a_py:{k:'algi',lv:3,m:'fare imlecinin dikey yeri',c:'sayi'},
  a_sure:{k:'algi',lv:3,m:'kronometre',c:'sayi'},
  a_sifir:{k:'algi',lv:3,m:'kronometreyi sıfırla',i:'bekle',kisa:'kronometre'},
  a_zaman:{k:'algi',lv:3,m:'şu anki {F}',a:{F:sec([['saat','sa'],['dakika','dk'],['saniye','sn'],['gün','gun'],['ay','ay'],['yıl','yil']])},c:'sayi'},

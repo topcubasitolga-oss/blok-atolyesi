@@ -82,7 +82,7 @@ const saglandi=(s,i)=>{const v=(()=>{switch(s.t){
 let bakZ=0;const tamam=()=>!!A&&log.length>0&&A.t.sart.every(saglandi);
 /* oyunun kodunu serbest çalışmaya aç; Pars değiştirme fikri verir */
 function serbestAc(b,i=0){const p=JSON.parse(JSON.stringify(P)),l=OYNAT.FIKIR[b.id];p.seviye=3;p.ad=b.yer;p.anlat=OYNAT.hedefi(b);MOTOR.durdur();cik();UYG.projeAc(p);if(l){const f=()=>{const n=i++%l.length;OYNAT.pars('Bir fikrim var: '+l[n],{dg:'Başka fikir',f})};f()}}
-function hedefler(){const u=$('#gh');if(!u||!A)return;UYG.panelYaz(A.t.sart.filter((s,i)=>saglandi(s,i)).length,A.demo?0:A.t.sart.length);u.innerHTML=A.t.sart.map((s,i)=>`<li class="${saglandi(s,i)?'ok':''}"><i></i>${kac(s.m)}</li>`).join('')}
+function hedefler(){const u=$('#gh');if(!u||!A)return;UYG.panelYaz(A.t.sart.filter((s,i)=>A.oldu||saglandi(s,i)).length,A.demo?0:A.t.sart.length);u.innerHTML=A.t.sart.map((s,i)=>`<li class="${A.oldu||saglandi(s,i)?'ok':''}"><i></i>${kac(s.m)}</li>`).join('')}
 /* oyunlarda bloklar saniyede çok kez çalışır; hedefler o yüzden seyrek denetlenir */
 function bak(){if(A?.demo)return OYNAT.bak(tamam);if(A?.oyun){if(!bakZ&&!A.demo)bakZ=setTimeout(()=>{bakZ=0;bak2()},90);return}bak2()}
 function bak2(){if(!A||bitis||A.oldu)return;hedefler();const calis=log.length&&A.t.sart.every(saglandi);if(calis){const ben=A;bitis=setTimeout(()=>{bitis=0;if(A===ben)ben.oyun?oyunOldu():kazandi()},700*MOTOR.hiz+20)}}
