@@ -1,6 +1,6 @@
 /* Paylaşma: oyunun tamamı bağlantının (ve QR kodun) içinde gider; sunucu, üyelik, yükleme yoktur */
 (function(){
-const $=s=>document.querySelector(s),YER='https://topcubasitolga-oss.github.io/blok-atolyesi/',QEN=1900,BEN=12000,kac=s=>UYG.kacis(s);
+const $=s=>document.querySelector(s),YER='https://codepars.com/',QEN=1900,BEN=12000,kac=s=>UYG.kacis(s);
 const yer=()=>location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):YER;
 /* ---- kısa yazım: blok = [tür, alanlar, girdiler], zincir = blok listesi, sayı ve metin olduğu gibi ---- */
 const golge=s=>s.type==='sayi'?+s.fields?.NUM||0:s.type==='metin'?String(s.fields?.TEXT??''):{t:blok(s)};

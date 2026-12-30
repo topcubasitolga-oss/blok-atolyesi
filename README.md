@@ -2,7 +2,7 @@
 
 5-10 yaş için Türkçe blok kodlama ortamı. Tarayıcıda ve akıllı tahtada çalışır, kurulum istemez.
 
-**Açmak için:** https://topcubasitolga-oss.github.io/blok-atolyesi/
+**Açmak için:** https://codepars.com/
 
 - **Oyun yap:** 29 oyun, küçük adımlarla kurulur (araba yarışı, balon patlatma, akvaryum, kedi ile fare...)
 - **Yolculuğa çık:** Türkiye'nin tarihi yerlerinde 8 bölüm, 43 görev
