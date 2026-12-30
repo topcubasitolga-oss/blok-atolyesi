@@ -6,7 +6,7 @@ const isaret=b=>{dugme?.classList.remove('okuyor');dugme=b||null;dugme?.classLis
 function dur(){sira++;if(calan){calan.pause();calan=null}window.speechSynthesis?.cancel();isaret()}
 /* biter bitmez true, kesilirse ya da ses yoksa false */
 function cal(id,metin){const ben=sira;return new Promise(r=>{
- if(VAR.has(id)){const a=calan=new Audio(`ses/${id}.mp3`);a.onended=()=>r(ben===sira);a.onerror=()=>r(false);a.onpause=()=>a.ended||r(false);a.play().catch(()=>r(false));return}
+ if(VAR.has(id)){const a=calan=new Audio(`ses/${id}.mp3${location.protocol==="file:"?"":"?v=26"}`);a.onended=()=>r(ben===sira);a.onerror=()=>r(false);a.onpause=()=>a.ended||r(false);a.play().catch(()=>r(false));return}
  const v=trSes();if(!v||!metin)return r(false);const u=new SpeechSynthesisUtterance(metin);u.lang='tr-TR';u.voice=v;u.rate=.95;u.onend=()=>r(ben===sira);u.onerror=()=>r(false);speechSynthesis.speak(u)})}
 const A=window.ANLAT={VAR,dur,otoMu:kucuk=>oto===null||oto===undefined?!!kucuk:oto==='1',otoYaz(v){oto=v?'1':'0';try{localStorage.setItem(KAY,oto)}catch{}},
  async oku(l,b){const ayni=b&&b===dugme;dur();if(ayni)return true;const ben=sira;isaret(b);let oldu=false;for(const[id,m]of l){if(ben!==sira)return oldu;oldu=await cal(id,m)||oldu}if(ben===sira)isaret();return oldu},
