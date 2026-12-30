@@ -3,7 +3,7 @@
 const ADIM=40,KAR_W=96; const M={calisiyor:false,sayac:{},liste:{},kes:{},gizli:new Set,gorulen:null,emin:0,tur:0,hiz:1,aktif:new Map()};
 const D={}; // karakter id -> anlık durum
 let ses;const ac=()=>{ses??=new (window.AudioContext||webkitAudioContext)();if(ses.state==='suspended')ses.resume();return ses};
-let ana_,yon_;const cikis=a=>{if(!ana_){ana_=a.createGain();yon_=a.createStereoPanner?.();yon_?ana_.connect(yon_).connect(a.destination):ana_.connect(a.destination)}ana_.gain.value=M.duzey??1;if(yon_)yon_.pan.value=M.pan||0;return ana_},sustur=()=>{ana_?.disconnect();yon_?.disconnect();ana_=null;window.KAYIT?.sus?.()};
+let ana_,yon_;const cikis=a=>{if(!ana_){ana_=a.createGain();yon_=a.createStereoPanner?.();yon_?ana_.connect(yon_).connect(a.destination):ana_.connect(a.destination)}ana_.gain.value=M.duzey??1;if(yon_)yon_.pan.value=M.pan||0;return ana_},sustur=()=>{window.CALGI?.dur();ana_?.disconnect();yon_?.disconnect();ana_=null;window.KAYIT?.sus?.()};
 function ton(f,t0,s,tip='triangle',v=.25){const a=ac(),o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=tip;f*=M.ince||1;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+s);o.connect(g).connect(cikis(a));o.start(t);o.stop(t+s);return o}
 function hisir(t0,s,v,fr){const a=ac(),b=a.createBuffer(1,a.sampleRate*s,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**3;const n=a.createBufferSource(),g=a.createGain(),f=a.createBiquadFilter();n.buffer=b;f.type='bandpass';f.frequency.value=fr;g.gain.value=v;n.connect(f).connect(g).connect(cikis(a));n.start(a.currentTime+t0)}
 const SES={
@@ -96,7 +96,7 @@ async function yap(b,id,t,zn){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0
  case'h_git':case'h_kaygit':{const q=f.K==='parmak'?M.parmak:D[f.K];if(!q)return sn(16,t);const x=s.x,y=s.y,X=kis(q.x,24,456),Y=kis(q.y,...alan());await gecis(b.type==='h_git'?16:kis(N(),.05,30)*1000,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);return}
  case'k_durbu':throw new Dur;case'k_durobur':M.kes[id]={tut:t.kok||t,no:kodNo};return sn(12,t);
  case'g_one':s.one=(M.one=(M.one||1)+1);ciz(id);return sn(12,t);
- case's_nota':{const v=kis(N(),.1,8)*.5;ton(+f.F||262,0,v*1.1,'triangle',.3);return sn(v*1000,t)}case's_duzey':M.duzey=kis(N(),0,100)/100;cikis(ac());return sn(12,t);
+ case's_nota':{const v=kis(N(),.1,8)*.5;window.CALGI?.nota(M.calgi||'piyano',Math.round(69+12*Math.log2((+f.F||262)/440)),v*1.05)||ton(+f.F||262,0,v*1.1,'triangle',.3);return sn(v*1000,t)}case's_duzey':M.duzey=kis(N(),0,100)/100;cikis(ac());return sn(12,t);
  case'k_kadar':for(let i=0;;i++){cer=t;if(deg(b,'C',id,false))return sn(12,t);await dizi(b.inputs?.DO?.block,id,t);await sn(16,t)}
  case'k_olunca':for(;;){cer=t;if(deg(b,'C',id,false))return;await sn(30,t)}
  case'g_onceki':{const n=T(s).nesne?T(s).serit:8;s.kos=((s.kos??0)-1+n)%n;ciz(id);return sn(18,t)}

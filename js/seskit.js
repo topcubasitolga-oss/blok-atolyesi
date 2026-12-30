@@ -1,13 +1,16 @@
-/* Ses kitaplığı ve sözlük tabloları. Seslerin hepsi cihazda üretilir; hazır ses dosyası kullanılmaz. */
+/* Ses kitaplığı ve sözlük tabloları. Müzikler ve çalgılar gerçek kayıtlardan (calgi.js), öteki sesler cihazda üretilir. */
 window.SESKIT={
- Çalgılar:'davul:davul,zil:zil,bağlama:baglama,kaval:kaval,kanun:kanun,ney:neyy,darbuka:darb,def:def,zurna:zurna,gitar:gitt,piyano:piya,trompet:trmp,org:orgg,müzik kutusu:kutu,gong:gong,çan:cann',
+ Müzikler:'neşeli gün:neseli,neşeli yürüyüş:yuruyus,kutlama:kutla,macera:macera,zafer:zafer,yarış:yaris,bilgisayar oyunu:bitoyun,gizli görev:gizem2,korkulu şato:korku,uzay yolculuğu:uzay,deniz altı:denizalti,orman gezisi:orman,sakin:sakin,ninni:ninni,şakacı:komik,sirk geldi:sirk,dans ritmi:dans,pop şarkısı:pop,rock konseri:rock,caz kulübü:caz,reggae:reggae,samba:samba,sokak ritmi:hiphop,gitar ezgisi:gitarm,piyano ezgisi:piyanom,keman ezgisi:kemanm',
+ 'Bizim ezgiler':'halay:halay,zeybek:zeybek,horon:horon,çiftetelli:ciftetelli,roman havası:roman,bozkır:bozkir,ney ezgisi:neym,mehter:mehter',
+ 'Bilinen ezgiler':'iyi ki doğdun:dogum,Daha Dün Annemizin:dahadun,Ali Baba’nın Çiftliği:ciftlik,kış çanları:kis,Türk Marşı:turk,Für Elise:elise,Neşeye Övgü:nese,Bahar:bahar,Dağ Kralı:dagkrali,Kan Kan:kankan,Brahms’ın ninnisi:brahms,menüet:menuet',
+ Ritimler:'darbuka ritmi:ritim1,bateri ritmi:ritim2,davul gümbürtüsü:ritim3,orman davulları:ritim4,trampet:marsvur',
+ Çalgılar:'davul:davul,zil:zil,bağlama:baglama,kaval:kaval,kanun:kanun,ney:neyy,darbuka:darb,def:def,zurna:zurna,gitar:gitt,piyano:piya,keman:kemans,trompet:trmp,saksafon:saks,flüt:flutt,akordeon:akord,arp:arps,bateri:bate,ksilofon:ksil,ağız mızıkası:miz,org:orgg,müzik kutusu:kutu,gong:gong,çan:cann',
  Hayvanlar:'miyav:miyav,hav hav:hav,möö:moo,mee:mee,gıdak:gidak,ü-ürü-üü:horoz,vak vak:vak,vırak:virak,cik cik:cik,bülbül:bulbul,vız:viz,aslan kükremesi:kukre,at kişnemesi:kisne,dört nala:nal,baykuş:uhu,kurt uluması:ulu,fil:fill,martı:marti,cırcır böceği:circir,yılan:tiss,balina:balina,maymun:maym,eşek:esek,fare:fare',
  Oyun:'hop:hop,pat:pat,ham:ham,puan:puan,altın:altin,kazandın:kazan,kaybettin:kaybet,seviye atladı:seviye,lazer:lazer,ışınlan:isinlan,büyü:buyu,zıplama:boing,vızıldayan ok:vin,patlama:patla,hata:hata,seçim:sec,güç topla:guc,süre bitiyor:tiktak,sürpriz:tada,gizem:gizem',
  'Taşıt ve şehir':'korna:korna,motor:motor,siren:siren,tren düdüğü:tren,bisiklet zili:bzil,helikopter:heli,uçak:ucak,roket:roket,vapur düdüğü:vapur,fren:fren,telefon:telefon,kapı zili:kapi,kapı gıcırtısı:gicir,tık tık:tikt,saat:saat,düdük:duduk,daktilo:dakti,cam kırıldı:cam',
  'İnsan ve spor':'alkış:alkis,yaşasın:yasa,kahkaha:kahk,horlama:horla,hapşu:hapsu,öpücük:opucuk,ıslık:islik,parmak şıklatma:siklat,ayak sesi:adimm,kalp atışı:kalpp,top sekmesi:sek,basket:basket,tenis vuruşu:teni,hakem düdüğü:hakem,suya atlama:cup',
  Doğa:'yağmur:yagmur,gök gürültüsü:gok,rüzgâr:ruzgar,dalga:dalga,su damlası:damla,köpük:kopuk,ateş:ates,yaprak:yaprak,dere:dere',
- Uzay:'uzay gemisi:gemi,robot:robo,bip bip:bip,uzaylı:uzayli,yıldız tozu:toz,sinyal:sinyal',
- 'Ritim ve ezgi':'ritim 1:ritim1,ritim 2:ritim2,dans ritmi:dans,halay:halay,zeybek:zeybek,ninni:ninni,kutlama:kutla,macera:macera,korku:korku,bilgisayar oyunu:bitoyun,sakin:sakin,mehter:mehter'};
+ Uzay:'uzay gemisi:gemi,robot:robo,bip bip:bip,uzaylı:uzayli,yıldız tozu:toz,sinyal:sinyal'};
 window.SESLISTE=Object.values(SESKIT).flatMap(s=>s.split(',').map(x=>x.split(':')));
 /* çeviri eklentisinin sözlüğü: Türkçe|İngilizce|Almanca|Fransızca|İspanyolca */
 window.SOZLUK=`merhaba|hello|hallo|bonjour|hola
