@@ -85,7 +85,7 @@ async function yap(b,id,t,zn){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0
  case'h_xyap':case'h_xart':s.x=kis((b.type==='h_xart'?s.x:0)+N(),24,456);ciz(id);degmeBak(id);return kisa(t);
  case'h_yyap':case'h_yart':s.y=kis((b.type==='h_yart'?s.y:0)+N(),...alan());ciz(id);degmeBak(id);return kisa(t);
  case'h_kay':{const x=s.x,y=s.y,X=kis(+deg(b,'X',id,240)||0,24,456),Y=kis(+deg(b,'Y',id,180)||0,...alan());await gecis(kis(N(),.05,30)*1000,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);return}
- case'g_sureli':case'g_dusun':{const m=yaz(deg(b,'S',id,'')),n=b.type==='g_sureli'?N():.9+m.length*.06;window.GOREV?.soz(m);s.soz=b.type==='g_dusun'?'( '+m+' )':m;const kendi=s.soz;ciz(id);await sn(kis(n,0,60)*1000,t);if(s.soz===kendi)s.soz='';ciz(id);return}
+ case'g_sureli':case'g_dusun':{const m=yaz(deg(b,'S',id,'')),n=b.type==='g_sureli'?N():.9+m.length*.06;(t.kok||t).dn||window.GOREV?.soz(m);s.soz=b.type==='g_dusun'?'( '+m+' )':m;const kendi=s.soz;ciz(id);await sn(kis(n,0,60)*1000,t);if(s.soz===kendi)s.soz='';ciz(id);return}
  case'g_boyyap':case'g_boyart':s.olcek=kis((b.type==='g_boyart'?s.olcek*100:0)+N(),10,300)/100;ciz(id);degmeBak(id);return sn(16,t);
  case'g_renk':s.renk=((s.renk||0)+N())%360;ciz(id);return sn(16,t);case'g_saydam':s.saydam=kis(N(),0,100);ciz(id);return sn(16,t);case'g_etkisil':s.renk=0;s.saydam=0;s.etki={};ciz(id);return sn(16,t);
  case'g_arka':s.one=0;for(const k in D)if(k!==id&&!D[k].one){D[k].one=1;ciz(k)}ciz(id);return sn(12,t);
@@ -125,7 +125,7 @@ async function yap(b,id,t,zn){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0
  case'g_kostum':s.kos=s.kos===undefined?0:(s.kos+1)%(T(s).nesne?T(s).serit:8);ciz(id);return sn(18,t);
  case'g_kostumyap':s.kos=Math.max(0,N()-1)%(T(s).nesne?T(s).serit:8);ciz(id);return sn(18,t);
  case'h_yer':case'h_eve':{const k=kisi(id),x=s.x,y=s.y,X=b.type==='h_eve'?k.x:kis(+deg(b,'X',id,240),24,456),Y=b.type==='h_eve'?k.y:kis(+deg(b,'Y',id,260),40,320);await gecis(450,u=>{s.x=x+(X-x)*u;s.y=y+(Y-y)*u;ciz(id);degmeBak(id)},t);ayir(id);if(b.type==='h_eve'){s.aci=+k.aci||0;s.bas=0;s.olcek=k.boy||1;s.yon=1;ciz(id)}return}
- case'g_soyle':case's_seslendir':{const m=yaz(deg(b,'S',id,''));window.GOREV?.soz(m);s.soz=m;ciz(id);const kendi=m;if(b.type==='g_soyle')await sn(900+m.length*60,t);else{await seslendir(m);if(t.tur!==M.tur)throw new Dur}if(s.soz===kendi)s.soz='';ciz(id);return}
+ case'g_soyle':case's_seslendir':{const m=yaz(deg(b,'S',id,''));(t.kok||t).dn||window.GOREV?.soz(m);s.soz=m;ciz(id);const kendi=m;if(b.type==='g_soyle')await sn(900+m.length*60,t);else{await seslendir(m);if(t.tur!==M.tur)throw new Dur}if(s.soz===kendi)s.soz='';ciz(id);return}
  case'g_dans':s.hal='dans';ciz(id);await sn(1300,t);s.hal='';ciz(id);return;
  case'g_buyu':case'g_kucul':{const a=s.olcek,c=kis(a*(b.type==='g_buyu'?1.3:1/1.3),.35,3);await gecis(300,u=>{s.olcek=a+(c-a)*u;ciz(id)},t);return}
  case'g_gizlen':case'g_gorun':s.gor=b.type==='g_gorun';ciz(id);if(s.gor)degmeBak(id);await sn(120,t);return;
@@ -141,10 +141,13 @@ async function yap(b,id,t,zn){const s=D[id],f=b.fields||{},N=()=>+deg(b,'N',id,0
  case'k_dur':M.durdur();throw new Dur;
  case'v_yap':M.sayac[vk(id,f.V)]=sayiMi(deg(b,'N',id,0));UYG.sayaclar();return kisa(t);case'v_artir':M.sayac[vk(id,f.V)]=Math.round(((+M.sayac[vk(id,f.V)]||0)+N())*1000)/1000;UYG.sayaclar();if(/^(puan|can)$/.test(f.V))window.OYNAT?.puanUc(id,N());return kisa(t);
  }}
-async function dizi(b,id,t){const zn=b;for(;b;b=b.next?.block){if(b.enabled===false)continue;if(!D[id]||M.kes[id]&&(t.kok||t)!==M.kes[id].tut&&(t.kok||t).no<=M.kes[id].no)throw new Dur;UYG.parla(ana(id),b.id,true);window.GOREV?.blok(ana(id),b);try{await yap(b,id,t,zn)}finally{UYG.parla(ana(id),b.id,false)}window.GOREV?.bak()}}
+async function dizi(b,id,t){const zn=b;for(;b;b=b.next?.block){if(b.enabled===false)continue;if(!D[id]||M.kes[id]&&(t.kok||t)!==M.kes[id].tut&&(t.kok||t).no<=M.kes[id].no)throw new Dur;UYG.parla(ana(id),b.id,true);const dn=(t.kok||t).dn;dn||window.GOREV?.blok(ana(id),b);try{await yap(b,id,t,zn)}finally{UYG.parla(ana(id),b.id,false)}dn||window.GOREV?.bak()}}
 let kodNo=0;
-function baslat(b,id){const k=id+'|'+b.id,t={tur:M.tur,no:++kodNo};/* aynı olay yeniden gelirse eskisi bitene kadar yenisi başlamaz */
- if(M.aktif.has(k))return;M.aktif.set(k,1);UYG.parla(ana(id),b.id,true);window.GOREV?.blok(ana(id),b);return dizi(b.next?.block,id,t).catch(e=>{if(!(e instanceof Dur)&&D[id])console.error(e)}).finally(()=>{UYG.parla(ana(id),b.id,false);if(t.tur===M.tur){M.aktif.delete(k);UYG.durumYaz();if(!M.aktif.size)window.GOREV?.bosta()}})}
+function baslat(b,id){const k=id+'|'+b.id,t={tur:M.tur,no:++kodNo,dn:b.type==='dn',once:b.once};/* aynı olay yeniden gelirse eskisi bitene kadar yenisi başlamaz */
+ if(M.aktif.has(k))return;M.aktif.set(k,1);UYG.parla(ana(id),b.id,true);t.dn||window.GOREV?.blok(ana(id),b);return dizi(b.next?.block,id,t).catch(e=>{if(!(e instanceof Dur)&&D[id])console.error(e)}).finally(()=>{UYG.parla(ana(id),b.id,false);if(t.tur===M.tur){M.aktif.delete(k);UYG.durumYaz();if(!M.aktif.size)if(t.dn){if(!t.once){M.calisiyor=false;UYG.durumYaz()}}else window.GOREV?.bosta()}})}
+/* başlığı olmayan bloğa tıklanınca o kod parçası olduğu yerden çalışır (hedeflere sayılmaz); çalışırken bir daha tıklanınca durur */
+function dene(b,id){ac();const k='dn_'+b.id;if(M.aktif.has(id+'|'+k)){M.durdur();return false}const once=M.calisiyor;M.calisiyor=true;const s=baslat({type:'dn',id:k,fields:{},once,next:{block:b}},id);UYG.durumYaz();return s}
+const olc=(b,id)=>{const v=deg({inputs:{S:{block:b}}},'S',id,'');return v===true?'doğru':v===false?'yanlış':typeof v==='number'?String(Math.round(v*1000)/1000).replace('.',','):Array.isArray(v)?v.join(', '):String(v??'')};
 function olay(tip,sart=()=>true,yalniz,topla){if(!M.calisiyor)return 0;let n=0;for(const id of yalniz?[yalniz]:[...P.karakterler.map(k=>k.id),...KL.keys()])for(const b of kisi(id)?.ws?.blocks?.blocks||[])if(b.type===tip&&sart(b)){const p=baslat(b,id);topla?.push(p);n++}UYG.durumYaz();return n}
 /* klavye ve ekrandaki tuşlar */
 const basili=new Set(),TU=new Proxy({ArrowRight:'sag',ArrowLeft:'sol',ArrowUp:'yukari',ArrowDown:'asagi',' ':'bosluk'},{get(o,k){if(typeof k!=='string'||o[k])return o[k];if(k.length!==1)return;const c=k.toLocaleLowerCase('tr'),q={ç:'cc',ğ:'gg',ı:'ii',ö:'oo',ş:'ss',ü:'uu'}[c]||c;return/^[a-z0-9]+$/.test(q)?q:undefined}});
@@ -153,7 +156,7 @@ setInterval(()=>{if(M.calisiyor)for(const t of basili)olay('o_tus',b=>b.fields.T
 function tusBas(t,v){if(!v)return basili.delete(t);if(basili.has(t))return;basili.add(t);if(!M.calisiyor)M.basla();olay('o_tus',b=>b.fields.T===t||b.fields.T==='herhangi');EK.tus(t)}
 addEventListener('keydown',e=>{const t=TU[e.key];if(!t||!M.calisiyor||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||!tusVar())return;e.preventDefault();e.stopPropagation();tusBas(t,1)},true);
 addEventListener('keyup',e=>TU[e.key]&&tusBas(TU[e.key],0),true);addEventListener('blur',()=>basili.clear());
-Object.assign(M,{D,ciz,ton,cikis,sustur,deg,olay,don,alan,degmeBak,yaz,tusBas,tusVar,parmak:{x:240,y:180},ilkDurum,SES,ses:ac,
+Object.assign(M,{D,dene,olc,ciz,ton,cikis,sustur,deg,olay,don,alan,degmeBak,yaz,tusBas,tusVar,parmak:{x:240,y:180},ilkDurum,SES,ses:ac,
  hazirla(){M.tur++;M.aktif.clear();M.sayac={};M.liste={};M.kes={};M.gizli=new Set;M.cevap='';M.duzey=1;M.ince=1;M.saat=performance.now();kalemSil();EK.sifirla();UYG.sorKapat();M.gorulen=null;M.emin=0;M.zek={};M.vucut=null;M.vson={};window.speechSynthesis?.cancel();ilkDurum();UYG.parlaSil();M.sahne=P.sahne;UYG.sahneGoster(P.sahne);UYG.sayaclar();window.GOREV?.sifirla();P.karakterler.forEach(k=>ciz(k.id))},
  basla(){ac();M.hazirla();M.calisiyor=true;P.karakterler.forEach(k=>ciz(k.id));const n=olay('o_basla');UYG.durumYaz();window.OGREN?.basla();return n},
  durdur(){window.OGREN?.dur();if(M.calisiyor)sustur();EK.bitir();M.calisiyor=false;M.tur++;M.aktif.clear();UYG.sorKapat();for(const k of [...KL.keys()])klonSil(k);window.speechSynthesis?.cancel();for(const k in D){D[k].hal='';D[k].soz='';D[k].zip=0;ciz(k)}UYG.parlaSil();UYG.durumYaz()},

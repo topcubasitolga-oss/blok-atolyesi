@@ -33,13 +33,13 @@ class Simge{
    hedef='yeni';if(B[grup[0].b.type].hat)return;const h=r0.height;let en=h*1.1;
    this.sat.querySelectorAll('.yuva').forEach(q=>{if(q.closest('.gidiyor'))return;const l=q.dataset.y,i=+q.dataset.i,z=l.split('.').length===1,d=this.liste(l);if(i>d.length)return;if(z&&i===0&&d.length&&B[d[0].b.type]?.hat)return;if(i>0&&B[d[i-1]?.b.type]?.son)return;const r=q.getBoundingClientRect(),m=Math.hypot(r.left-X,(r.top+r.height/2-Y-h/2)*1.2);if(m<en){en=m;ust=q}});if(ust){ust.classList.add('acik');hedef=ust}};
   const bit=v=>{if(v.pointerId!==pid)return;removeEventListener('pointermove',git);removeEventListener('pointerup',bit);removeEventListener('pointercancel',bit);this.el.classList.remove('sil');
-   if(!gol){if(kayitli)this.dokun(kayitli,el);else{const g=[{b:yeni(el.dataset.yeni),ic:Object.fromEntries((B[el.dataset.yeni].ic||[]).map(d=>[d,[]]))}];this.ekleSona(g)}return}
+   if(!gol){if(kayitli)this.dokun(kayitli,el,y0<r0.top+r0.height*.42);else{const g=[{b:yeni(el.dataset.yeni),ic:Object.fromEntries((B[el.dataset.yeni].ic||[]).map(d=>[d,[]]))}];this.ekleSona(g)}return}
    gol.remove();if(hedef==='yeni')this.dizi.push({l:grup});else if(hedef){const l=this.liste(hedef.dataset.y),i=+hedef.dataset.i;if(B[grup.at(-1).b.type].son&&i<l.length){const k=l.splice(i);this.dizi.push({l:k})}l.splice(i,0,...grup)}this.kaydet()};
   addEventListener('pointermove',git);addEventListener('pointerup',bit);addEventListener('pointercancel',bit)}
  icinde(l,id){return l.some(n=>n.b.id===id||Object.values(n.ic).some(k=>this.icinde(k,id)))}
  ekleSona(g){const s=this.dizi.at(-1)?.l;if(!s||B[g[0].b.type].hat||B[s.at(-1)?.b.type]?.son)this.dizi.push({l:g});else s.push(...g);this.kaydet();this.sat.scrollTop=1e6}
- dokun(id,el){const r=this.bul(id);if(!r)return;const b=r.n.b,t=B[b.type];if(t.lv>1)return UYG.bildir('Bu blok üst seviyede yapılmış. Değiştirmek için Blok ya da İleri seviyeye geç.');
-  const a=Object.entries(t.a||{})[0];if(!a){if(t.hat)UYG.basliktan(b.type,()=>kur(r.l),this.kid);return}const[ad,o]=a;if(b.type==='s_ses')return UYG.sesSec(b.fields.F,v=>{const q=this.bul(id).n.b;q.fields={...q.fields,F:v};this.kaydet()});if(o.t!=='sec'&&b.inputs?.[ad]?.block)return UYG.bildir('Bu değer İleri seviyede bir blokla hesaplanıyor.');
+ dokun(id,el,ustten){const r=this.bul(id);if(!r)return;/* üst yarısına dokununca kod çalışır, değerine dokununca değer açılır */const cal=()=>{const d=this.dizi.find(d=>this.icinde(d.l,id));d&&UYG.calistir(()=>kur(d.l),this.kid)};const b=r.n.b,t=B[b.type];if(t.lv>1)return UYG.bildir('Bu blok üst seviyede yapılmış. Değiştirmek için Blok ya da İleri seviyeye geç.');
+  const a=Object.entries(t.a||{})[0];if(!a||ustten)return cal();const[ad,o]=a;if(b.type==='s_ses')return UYG.sesSec(b.fields.F,v=>{const q=this.bul(id).n.b;q.fields={...q.fields,F:v};this.kaydet()});if(o.t!=='sec'&&b.inputs?.[ad]?.block)return UYG.bildir('Bu değer İleri seviyede bir blokla hesaplanıyor.');
   UYG.deger(el,o,o.t==='num'?+b.inputs[ad].shadow.fields.NUM:o.t==='yazi'?b.inputs[ad].shadow.fields.TEXT:b.fields[ad],v=>{const q=this.bul(id).n.b;if(o.t==='sec')q.fields={...q.fields,[ad]:v};else q.inputs={...q.inputs,[ad]:{shadow:{...q.inputs[ad].shadow,fields:o.t==='num'?{NUM:v}:{TEXT:v}}}};this.kaydet()},ad)}
  parla(id,v){this.sat.querySelector(`[data-id="${id}"]`)?.classList.toggle('parla',v)}
 }
