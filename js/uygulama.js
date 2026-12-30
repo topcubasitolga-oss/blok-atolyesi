@@ -34,7 +34,7 @@ const PROJE={
 };
 const bos=()=>({ad:'projem',...PROJE.bos.yap()});let W=null,ed=[],gec=[],tahta=false,iki=false,yukleniyor=false,model=new ZEKA.Model(),gor='duz',ciz=[],renk='#d8392f',eski=false,zamanlayici;
 const kaydir=new Set();/* sahnedeki değişkene dokununca kaydırgaç açılır */
-const kullanilan=()=>{const l=[...P.sahneler,...P.karakterler.map(k=>k.kar),...P.karakterler.flatMap(k=>k.kosl||[])];return Object.fromEntries(Object.entries(RES).filter(([k])=>l.includes(k)))},paket=()=>JSON.stringify({...P,res:kullanilan()}),tam=p=>{p.v=2;p.sahneler??=[p.sahne];return p};
+const kullanilan=()=>{const l=[...P.sahneler,...P.karakterler.map(k=>k.kar),...P.karakterler.flatMap(k=>k.kosl||[])];return Object.fromEntries(Object.entries(RES).filter(([k])=>l.includes(k)))},paket=()=>JSON.stringify({...P,res:kullanilan()}),tam=p=>{p.v=2;p.sahneler??=[p.sahne];/* koyun kaldırıldı: eski projelerde yerini keçi alır */for(const k of p.karakterler||[]){if(k.kar==='koyun'){k.kar='keci';if(k.ad==='Koyun')k.ad='Keçi'}if(k.kosl)k.kosl=k.kosl.map(x=>x==='koyun'?'keci':x)}return p};
 /* başka proje açılınca eskisi “Son projelerim” listesine girer (en çok 8) */
 const YEDEK='blokatolyesi_son',yedekler=()=>{try{const l=JSON.parse(localStorage.getItem(YEDEK));return Array.isArray(l)?l.slice(0,8):[]}catch{return[]}};
 function yedekle(){if(window.GOREV?.aktif||window.PAYLAS?.misafir)return;const dolu=P.karakterler.some(k=>(k.ws?.blocks?.blocks||[]).length);if(!dolu)return;const iz=p=>JSON.stringify(p.karakterler.map(k=>[k.kar,k.ws])),v=iz(P);let l=yedekler().filter(q=>{try{return iz(q.p)!==v}catch{return 0}});l.unshift({t:Date.now(),p:JSON.parse(paket())});for(l=l.slice(0,8);l.length;l.pop())try{localStorage.setItem(YEDEK,JSON.stringify(l));return}catch{}}

@@ -58,7 +58,6 @@ window.CIZIM={
   "yavrutilki":{"ad": "Yavru tilki", "not": "Tilkinin küçüğü", "serit": 17, "g": "Hayvanlar"},
   "tavsan":{"ad": "Tavşan", "not": "Havuç sever", "serit": 17, "g": "Hayvanlar"},
   "keci":{"ad": "Ankara keçisi", "not": "Tüyü tiftik", "serit": 17, "g": "Hayvanlar"},
-  "koyun":{"ad": "Koyun", "not": "Yünü yumuşacık", "serit": 17, "g": "Hayvanlar"},
   "inek":{"ad": "İnek", "not": "Çanı çalar", "serit": 17, "g": "Hayvanlar"},
   "esek":{"ad": "Eşek", "not": "Hoca’nın yol arkadaşı", "serit": 17, "g": "Hayvanlar"},
   "horoz":{"ad": "Denizli horozu", "not": "Uzun uzun öter", "serit": 17, "g": "Hayvanlar"},

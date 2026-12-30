@@ -3,7 +3,7 @@
 (function(){
 const SUNUCU='https://cdufgocftfwtafpbohjd.supabase.co',ACAR='sb_publishable_6Gg_tgwWTH93k9p1k1xaRg_gxVJer5j';
 const $=s=>document.querySelector(s),G=GOREV,{I,B}=G,ILK=YOL.ILK,kac=s=>UYG.kacis(String(s??'')),OGR='blok_ogr',KEY=['blokyolculuk1','blokatolyesi2','blokatolyesi_son'];
-const RESIM=['kedi','fare','tilki','tavsan','koyun','inek','horoz','ari','balik','roket','elma','balon'].filter(k=>CIZIM.karakterler[k]);
+const RESIM=['kedi','fare','tilki','tavsan','panda','inek','horoz','ari','balik','roket','elma','balon'].filter(k=>CIZIM.karakterler[k]);
 const oku=(k,y)=>{try{return JSON.parse(localStorage.getItem(k))??y}catch{return y}},koy=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 async function sor(is,g,canli){const r=await fetch(`${SUNUCU}/rest/v1/rpc/${is}`,{method:'POST',headers:{apikey:ACAR,'content-type':'application/json'},body:JSON.stringify(g),keepalive:!!canli,signal:canli?undefined:AbortSignal.timeout(12000)});const v=await r.json().catch(()=>null);if(!r.ok)throw Error(v?.message||'baglanti');return v}
 const HATA={kod_yok:'Bu kodla bir sınıf yok. Öğretmenine bir daha sor.',eksik:'Takma adını yaz ve bir resim seç.',kapali:'Öğretmenin yeni katılımı kapatmış.',dolu:'Bu sınıf dolu.',resim:'Bu takma adı biri kullanıyor. Senin adınsa kendi gizli resmini seç. Değilse başka bir ad yaz.',bekle:'Çok kez yanlış resim seçildi. 5 dakika sonra dene ya da öğretmenine söyle.',giris_yok:'Sınıf kodu ya da öğretmen anahtarı yanlış.',cok_sinif:'Bugün çok fazla sınıf açıldı. Yarın bir daha dene.'};
