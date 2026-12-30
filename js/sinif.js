@@ -1,7 +1,7 @@
 /* Sınıf: takma ad ve gizli resimle katılma, ilerlemeyi öğretmenle paylaşma, ödev; öğretmen paneli.
    Çocuktan ad, soyad, e-posta istenmez. Sınıfa katılmayan çocuktan hiçbir bilgi gitmez. */
 (function(){
-const BULUT=false;/* öğrenci projeleri tablosu veritabanında açılınca true */
+const BULUT=true;
 const SUNUCU='https://cdufgocftfwtafpbohjd.supabase.co',ACAR='sb_publishable_6Gg_tgwWTH93k9p1k1xaRg_gxVJer5j';
 const $=s=>document.querySelector(s),G=GOREV,{I,B}=G,ILK=YOL.ILK,kac=s=>UYG.kacis(String(s??'')),OGR='blok_ogr',KEY=['blokyolculuk1','blokatolyesi2','blokatolyesi_son'];
 const RESIM=['kedi','fare','tilki','tavsan','panda','inek','horoz','ari','balik','roket','elma','balon'].filter(k=>CIZIM.karakterler[k]);
