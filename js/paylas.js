@@ -33,7 +33,7 @@ function qrSvg(q){const n=q.getModuleCount();let d='';for(let y=0;y<n;y++)for(le
 /* ---- oyun kartı: resim, ad ve QR, yazdırmak ya da veliye göndermek için ---- */
 const resim=s=>new Promise(b=>{const i=new Image;i.onload=()=>b(i);i.onerror=()=>b(null);i.src=s});
 async function kartCiz(b,q){const c=document.createElement('canvas');c.width=1080;c.height=1620;const x=c.getContext('2d'),yazi=(s,y,p,r='#1e2a47',en=940)=>{let n=p;do x.font=`800 ${n}px Nunito, sans-serif`;while(x.measureText(s).width>en&&(n-=2)>18);x.fillStyle=r;x.textAlign='center';x.fillText(s,540,y)};await document.fonts?.load('800 60px Nunito');
- x.fillStyle='#fff';x.fillRect(0,0,1080,1620);x.fillStyle='#1e2a47';x.fillRect(0,0,1080,96);yazi('Blok atölyesi',64,40,'#fff');
+ x.fillStyle='#fff';x.fillRect(0,0,1080,1620);x.fillStyle='#1e2a47';x.fillRect(0,0,1080,96);yazi('CodePars',64,40,'#fff');
  x.save();x.beginPath();x.roundRect(170,124,740,555,28);x.fillStyle='#dcebf7';x.fill();x.clip();if(location.protocol!=='file:'){const s=await resim(CIZIM.sahne(P.sahne));if(s)x.drawImage(s,170,124,740,555);
   for(const k of P.karakterler.slice(0,14)){const w=740*.2*(k.boy||1),gx=170+k.x/480*740,gy=124+k.y/360*555;const src=RES[k.kar]?.veri||`img/${k.kar}_${k.kos||'govde'}.webp`;const i=await resim(src)||await resim(`img/${k.kar}_govde.webp`);if(i){const o=w/Math.max(i.width,i.height);x.drawImage(i,gx-i.width*o/2,gy-i.height*o/2,i.width*o,i.height*o)}}}x.restore();
  yazi(b.ad,770,64);let y=822;if(b.yapan){yazi('Yapan: '+b.yapan,y,36,'#8a5a00');y+=48}if(b.anlat){yazi(b.anlat,y,32,'#4a5872',980);y+=30}

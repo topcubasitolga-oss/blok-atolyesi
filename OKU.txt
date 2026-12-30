@@ -1,4 +1,4 @@
-BLOK ATÖLYESİ (çalışma adı) - deneme sürümü
+CodePars - Türkçe blok kodlama ve yapay zekâ
 
 İnternetsiz kullanım (akıllı tahta ya da bilgisayar):
 1. Bu klasörün tamamını USB bellekten tahtanın masaüstüne kopyalayın.
