@@ -1,7 +1,7 @@
 /* Paylaşma: oyunun tamamı bağlantının (ve QR kodun) içinde gider; sunucu, üyelik, yükleme yoktur */
 (function(){
 const $=s=>document.querySelector(s),YER='https://codepars.com/',QEN=1900,BEN=12000,kac=s=>UYG.kacis(s);
-const yer=()=>location.protocol==='https:'?location.origin+location.pathname.replace(/index\.html$/,''):YER;
+const yer=()=>location.protocol==='https:'?location.origin+location.pathname.replace(/(index|kodla)(\.html)?$/,''):YER;
 /* ---- kısa yazım: blok = [tür, alanlar, girdiler], zincir = blok listesi, sayı ve metin olduğu gibi ---- */
 const golge=s=>s.type==='sayi'?+s.fields?.NUM||0:s.type==='metin'?String(s.fields?.TEXT??''):{t:blok(s)};
 const kirp=a=>{while(a.length>1&&!a.at(-1))a.pop();return a};
@@ -59,7 +59,7 @@ async function ac(){const A=GOREV.A;if(A&&!A.oyun)return UYG.bildir('Bu bir gör
 /* ---- bağlantıyla gelen oyun: önce oynanır; çocuğun kendi projesine dokunulmaz ---- */
 let M=null;function cik(){if(!M)return;M=null;OYNAT.kapat();MOTOR.durdur();document.body.classList.remove('demo','oynat','gorevde');history.replaceState(null,'',location.pathname+location.search);UYG.serbest()}
 function kopyala(){const p=JSON.parse(UYG.paket()),kim=p.yapan;delete p.yapan;cik();UYG.projeAc(UYG.denetle(p));if(kim)UYG.bildir(`Bu kodu ${kim} yazdı. Şimdi sıra sende: değiştir, dene, sen de paylaş!`)}
-async function gelen(){const g=location.hash==='#g';if(!g&&!/^#[on]=/.test(location.hash))return false;let p;try{if(g){const t=localStorage.getItem('blok_gelen');localStorage.removeItem('blok_gelen');p=UYG.denetle(JSON.parse(t))}else p=UYG.denetle(await coz(location.hash))}catch{history.replaceState(null,'',location.pathname+location.search);GOREV.ev();UYG.bildir('Bu oyun açılamadı. Bağlantı eksik gelmiş olabilir, bir daha iste.');return true}
+async function gelen(){const g=location.hash==='#g';if(!g&&!/^#[on]=/.test(location.hash))return false;let p;try{if(g){const t=localStorage.getItem('blok_gelen');localStorage.removeItem('blok_gelen');p=UYG.denetle(JSON.parse(t))}else p=UYG.denetle(await coz(location.hash))}catch{history.replaceState(null,'',location.pathname+location.search);UYG.bildir('Bu oyun açılamadı. Bağlantı eksik gelmiş olabilir, bir daha iste.');return true}
  if(GOREV.aktif)GOREV.cik();if(!M)UYG.serbestSakla();for(const i of['ev','harita','kart','pay','perde'])if($('#'+i))$('#'+i).hidden=true;M=p;document.body.classList.add('demo','oynat','gorevde');UYG.ac(p);
  $('#gst').innerHTML=`<span class="gkar">${CIZIM.kar(P.karakterler[0].kar,P.karakterler[0].kos)}</span><div class="gm"><small>${p.yapan?kac(p.yapan)+' yaptı':'Seninle paylaşıldı'}</small><b>${kac(p.ad)}</b><p>Önce oyna. Beğenirsen kodunu açıp değiştir.</p></div><div class="gd"><button id="pyO">Kodunu aç</button><button id="pyE" class="gson">Ben de yapacağım</button></div>`;$('#pyO').onclick=kopyala;$('#pyE').onclick=()=>{cik();GOREV.ev()};
  OYNAT.ac({tur:'misafir',ad:p.ad,yapan:p.yapan,hedef:p.anlat||'',ben:kopyala,rekor:()=>undefined,rekorYaz(){},konfeti(){}});return true}
