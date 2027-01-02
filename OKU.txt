@@ -11,7 +11,9 @@ Açılışta üç seçenek çıkar:
   ne yapacağız, nasıl çalışır, ipucu, nereye koyacağım, kodu göster.
 - Yolculuğa çık: Türkiye'nin tarihi yerlerinde 8 bölüm, 43 görev.
 - Serbest çalış: boş kod sayfası ve boş sahne.
-- Hazır listeler: 237 karakter ve eşya, 67 sahne, 168 ses ve müzik. 176 blok. Harfler (29) ve rakamlar (10) listeden tek tek seçilir.
+- 81 İl (Türkiye Pasaportu): pasaport.html sayfası ya da üst menüdeki "81 İl". İlk bölge Marmara: Mimar Sinan ile kalemle çizim,
+  9 il, 27 görev ve bölge finali "Hezarfen'in uçuşu". Biten her ilin damgası pasaporta basılır.
+- Hazır listeler: 242 karakter ve eşya, 76 sahne, 168 ses ve müzik. 176 blok. Harfler (29) ve rakamlar (10) listeden tek tek seçilir.
 - Üç seviye: Simge (resimli bloklar), Blok (yazılı temel bloklar), İleri (bütün bloklar).
   Müzikler ve çalgılar gerçek kayıttır. Müzik, Kamera ve Dil (konuşma sesi, çeviri) blokları Blok ve İleri seviyelerindedir. Kamera ve mikrofon yalnız izinle açılır; görüntü ve ses cihazdan çıkmaz. Çeviri, içindeki küçük sözlükle çalışır (çevrimdışı).
   "Kostüm" düğmesi karakterin bütün kostümlerini gösterir ve yeni kostüm çizdirir. "Kopyala" karakteri kodlarıyla çoğaltır.

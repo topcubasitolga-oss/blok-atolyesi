@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>81 İl: Türkiye Pasaportu | CodePars</title>
+<meta name="description" content="81 ili kodlayarak dolaş. Her il bir durak: görevleri bitir, ilin damgasını pasaportuna bas. Marmara’da Mimar Sinan ile kalemle çizim.">
+<meta property="og:title" content="81 İl: Türkiye Pasaportu | CodePars">
+<meta property="og:description" content="81 ili kodlayarak dolaş, her ilin damgasını pasaportuna bas.">
+<meta property="og:image" content="https://codepars.com/img/ana/paylas.jpg">
+<meta name="theme-color" content="#1f4fc4">
+<link rel="icon" type="image/png" href="img/simge64.png">
+<link rel="apple-touch-icon" href="img/simge180.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="lib/font/schibsted-grotesk-latin-wght-normal.woff2">
+<style>
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(lib/font/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(lib/font/schibsted-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+:root{color-scheme:light;--ink:#0f1a3d;--gri:#3f4a72;--mavi:#1f4fc4;--mavi2:#163fa6;--acik:#e6eefb;--acik2:#f3f6fc;--cizgi:#dbe2ef;--damga:#c8283c;--yan:clamp(18px,4vw,60px)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{margin:0;font:450 18px/1.55 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;height:auto;display:block}[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--mavi);outline-offset:3px;border-radius:8px}
+h1,h2,h3,p,ol,ul{margin:0}ol,ul{padding:0;list-style:none}h1,h2{font-weight:800;letter-spacing:-.026em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(36px,4.6vw,62px);line-height:1.04}h2{font-size:clamp(27px,3vw,40px)}h3{font-size:20px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
+.ic{max-width:1440px;margin:0 auto;padding-inline:var(--yan)}
+.gir{font-size:clamp(17px,1.45vw,19.5px);color:var(--gri);max-width:52ch;margin-top:16px;text-wrap:pretty}
+.d{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 28px;border-radius:12px;font-weight:700;font-size:17.5px;text-decoration:none;text-align:center;line-height:1.15;white-space:nowrap}
+.d1{background:var(--mavi);color:#fff;box-shadow:0 14px 26px -14px rgba(31,79,196,.8)}.d1:hover{background:var(--mavi2)}
+.d3{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #aebad6}.d3:hover{background:var(--acik2)}
+.ds{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.atla{position:absolute;left:-999px}.atla:focus{left:12px;top:10px;z-index:99;background:#fff;padding:10px 16px}
+
+/* üst çubuk: ana sayfayla aynı */
+.ust{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--cizgi)}
+.ust .ic{display:flex;align-items:center;gap:clamp(14px,2vw,30px);min-height:76px}
+.ust .lg img{height:44px;width:auto;max-width:none}
+.ust nav{display:flex;gap:clamp(14px,1.8vw,28px);margin:0 auto 0 14px}
+.ust nav a,.ust .gy{text-decoration:none;font-weight:600;font-size:16px;padding:12px 0;white-space:nowrap;color:#28335c}.ust nav a:hover,.ust .gy:hover{color:var(--mavi)}
+.ust nav a[aria-current]{color:var(--mavi);box-shadow:inset 0 -3px 0 var(--mavi)}
+.ust .d{min-height:46px;font-size:16px;padding:6px 20px;border-radius:10px}
+#mn{display:none}.kimim{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:16px;flex:0 1 auto;white-space:nowrap}.kimim span{overflow:hidden;text-overflow:ellipsis}
+.ust .lg,.ust nav,.ust nav a,.ust .gy,.ust .d,.kimim i,#mn{flex:none}.kimim i{font-style:normal;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--mavi);color:#fff;font-size:18px}
+@media(max-width:1319px){.ust nav{display:none}.ust .gy,.ust .kimim{margin-left:auto}#mn{display:block;position:relative}#mn summary{list-style:none;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;border-radius:10px}#mn summary::-webkit-details-marker{display:none}
+ #mn>div{position:absolute;right:0;top:54px;background:#fff;border:1px solid var(--cizgi);border-radius:14px;box-shadow:0 24px 50px -20px rgba(15,26,61,.45);padding:8px;display:grid;min-width:230px}#mn>div a{padding:12px 14px;text-decoration:none;font-weight:600;border-radius:8px}#mn>div a:hover{background:var(--acik2)}}
+@media(max-width:560px){.ust .d{display:none}.kimim span{display:none}}
+
+/* bildirim */
+#bil{background:#fff6de;border-bottom:1px solid #f0dca6;font-weight:600}#bil .ic{display:flex;gap:14px;align-items:center;padding-block:12px}#bil button{margin-left:auto;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px}
+
+/* kapak */
+.kap{background:linear-gradient(180deg,var(--acik2),#fff 78%);padding-block:clamp(34px,4.5vw,64px) clamp(30px,4vw,56px)}
+.kap-i{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(26px,4vw,64px);align-items:center}
+.ozet{display:flex;gap:18px;align-items:center;margin-top:26px;padding:16px 20px;background:#fff;border:1px solid var(--cizgi);border-radius:16px;max-width:520px}
+.halka{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,#fff 76%,transparent 77% 100%),conic-gradient(var(--damga) calc(var(--y,0)*1%),#e8ecf5 0)}
+.halka b{font-size:26px;font-weight:800;line-height:1}.halka small{display:block;font-size:12.5px;font-weight:700;color:var(--gri);text-align:center}
+.ozet b{display:block;font-size:19px;font-weight:800;line-height:1.25}.ozet span{color:var(--gri);font-size:16px;line-height:1.4;display:block;margin-top:3px}
+.hrt{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(15,26,61,.5);aspect-ratio:4/3;background:#cfe0ee}
+.hrt img{width:100%;height:100%;object-fit:cover}
+.hrt button{position:absolute;translate:-50% -50%;width:24%;height:11%;border-radius:999px}
+.hrt button:hover,.hrt button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}
+.hrt i{position:absolute;translate:-50% -50%;width:2.6%;aspect-ratio:1;border-radius:50%;background:var(--damga);box-shadow:0 0 0 2px #fff;pointer-events:none}
+.hrt-n{font-size:15px;color:var(--gri);margin-top:10px;text-align:right}
+
+/* bölgeler */
+.blg{padding-block:clamp(34px,4.5vw,64px)}
+.sek{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.sek button{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border-radius:14px;border:1.5px solid var(--cizgi);background:#fff;text-align:left;line-height:1.2}
+.sek button i{flex:none;width:16px;height:16px;border-radius:50%;background:var(--r)}
+.sek button b{display:block;font-weight:800;font-size:16.5px;white-space:nowrap}.sek button small{display:block;font-size:13.5px;color:var(--gri);font-weight:600;white-space:nowrap}
+.sek button[aria-selected=true]{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--r)}
+.anl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:center;margin-top:18px;padding:clamp(18px,2.4vw,32px);border-radius:22px;background:color-mix(in srgb,var(--r) 14%,#fff)}
+.anl-k{display:flex;gap:clamp(14px,2vw,26px);align-items:center}
+.spr{flex:none;width:clamp(124px,15vw,206px);aspect-ratio:336/364;background:0 0/1700% 100% no-repeat}
+.anl h2 small{display:block;font-size:17px;font-weight:700;letter-spacing:0;color:var(--gri);margin-bottom:6px}
+.anl .soz{margin-top:12px;font-size:18px;max-width:48ch}.anl .on{margin-top:10px;font-size:15.5px;color:var(--gri)}
+.anl-h{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3}.anl-h img{width:100%;height:100%;object-fit:cover}
+.hzr{margin-top:18px;padding:26px;border-radius:18px;background:var(--acik2);color:var(--gri);font-size:18px}.hzr b{color:var(--ink)}
+
+.drk{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:26px}
+.dk{display:flex;flex-direction:column;border:1px solid var(--cizgi);border-radius:18px;overflow:hidden;background:#fff}
+.dk-r{position:relative;display:block;aspect-ratio:4/3;background:var(--acik2)}.dk-r>img:first-child{width:100%;height:100%;object-fit:cover}
+.dk-r .dmg{position:absolute;right:10px;bottom:-26px;width:74px;height:74px;border-radius:50%;background:#fff;box-shadow:0 6px 14px -6px rgba(15,26,61,.5);rotate:-9deg}
+.dk:not(.bitti) .dmg{filter:grayscale(1);opacity:.55}
+.dk.kpl .dk-r>img:first-child{filter:saturate(.25) brightness(1.06);opacity:.75}
+.dk-m{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dk-m small{font-size:14.5px;font-weight:700;color:var(--gri);padding-right:82px}.dk.fin .dk-m small{padding-right:0}.gz{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.dk-m p{font-size:16px;color:var(--gri);line-height:1.4}
+.gr{display:flex;gap:7px;margin:6px 0 10px}.gr i{font-style:normal;min-width:34px;height:28px;border-radius:8px;background:#eef1f7;display:grid;place-items:center;font-size:13px;font-weight:800;color:#8a93ad;padding:0 6px}.gr i.ok{background:#fff1c9;color:#a56a00}
+.dk .d{min-height:46px;font-size:16px;margin-top:auto;align-self:flex-start;padding:6px 22px;border-radius:10px}
+.kl{margin-top:auto;display:flex;gap:8px;align-items:center;font-size:15px;font-weight:700;color:var(--gri)}.kl svg{flex:none}
+.kl a{color:var(--mavi);font-weight:700}
+.dk.fin{grid-column:span 2;flex-direction:row;background:var(--ink);color:#fff;border:0}.dk.fin .dk-r{flex:0 0 42%;aspect-ratio:auto;min-height:220px}.dk.fin .spr{position:absolute;left:50%;bottom:3%;translate:-50% 0;width:46%}
+.dk.fin small,.dk.fin p{color:#c9d3ee}.dk.fin .kl{color:#c9d3ee}.dk.fin .gr i{background:#25336a;color:#97a4cf}.dk.fin .gr i.ok{background:#fff1c9;color:#a56a00}
+.anail{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:16px;color:var(--gri)}.anail a{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;border:1px solid var(--cizgi);text-decoration:none;font-weight:700;color:var(--ink)}.anail a:hover{background:var(--acik2)}.anail img{width:40px;height:40px}.anail a:not(.bitti) img{filter:grayscale(1);opacity:.55}
+.ogr{margin-top:22px;font-size:15.5px;color:var(--gri);display:flex;gap:9px;align-items:center}.ogr input{width:20px;height:20px;accent-color:var(--mavi)}
+
+/* damga defteri */
+.dft{background:var(--acik2);padding-block:clamp(40px,5vw,72px)}
+.dft-b{margin-top:26px;display:grid;gap:22px}
+.dft-g{background:#fff;border-radius:18px;padding:18px 20px 20px;border:1px solid var(--cizgi)}
+.dft-g h3{display:flex;align-items:center;gap:10px}.dft-g h3 i{width:14px;height:14px;border-radius:50%;background:var(--r)}.dft-g h3 span{margin-left:auto;font-size:15px;font-weight:700;color:var(--gri)}
+.dft-g ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-top:14px}
+.dft-g li img{width:100%;aspect-ratio:1}.dft-g li:not(.var) img{filter:grayscale(1);opacity:.45}
+.dft-g li.var img{rotate:var(--a,0deg)}
+
+/* damga kutlaması */
+#kut{position:fixed;inset:0;z-index:80;background:rgba(11,19,48,.72);display:grid;place-items:center;padding:20px}
+#kut>div{background:#fff;border-radius:24px;padding:34px 30px 28px;max-width:440px;text-align:center}
+#kut img{width:200px;height:200px;margin:0 auto 10px;animation:bas .55s cubic-bezier(.2,1.4,.4,1) both}
+#kut p{color:var(--gri);margin-top:8px}#kut .ds{justify-content:center;margin-top:22px}
+@keyframes bas{from{transform:scale(2.1) rotate(-18deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#kut img{animation:none}html{scroll-behavior:auto}}
+
+footer{background:#0b1330;color:#fff;padding-block:46px}footer .ic{display:flex;flex-wrap:wrap;gap:16px 36px;align-items:center}
+footer img{height:48px;width:auto;margin-right:auto}footer a{text-decoration:none;font-weight:600;font-size:16px}footer a:hover{text-decoration:underline;text-underline-offset:4px}
+footer .kim{flex-basis:100%;font-size:15px;color:#b9c3e3;margin-top:8px}footer .kim a{font-weight:600;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+
+@media(max-width:940px){.kap-i,.anl{grid-template-columns:1fr}.dk.fin{grid-column:auto;flex-direction:column}.dk.fin .dk-r{flex:none;aspect-ratio:4/3;min-height:0}.hrt-n{text-align:left}}
+@media(max-width:520px){body{font-size:17px}.anl-k{flex-direction:column;align-items:flex-start;gap:6px}.spr{width:118px}.drk{grid-template-columns:1fr;gap:12px}.ozet{padding:14px}.halka{width:74px;height:74px}.halka b{font-size:22px}
+ .dk{flex-direction:row}.dk-r{flex:0 0 35%;aspect-ratio:auto;min-height:148px}.dk-r .dmg{right:auto;left:6px;bottom:6px;width:50px;height:50px}.dk-m{padding:12px 14px 14px;gap:4px}.dk-m small{padding-right:0}.dk-m h3{font-size:18px}.dk-m p{font-size:15px}.gr{margin:4px 0 8px}.dk .d{min-height:44px}
+ .dk.fin .dk-r{flex:none;aspect-ratio:16/10;min-height:0}.dk.fin .spr{width:34%}}
+</style>
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<header class="ust"><div class="ic"><a class="lg" href="index.html" aria-label="CodePars ana sayfa"><img src="img/ana/logo.webp" alt="CodePars" width="700" height="184"></a>
+<nav aria-label="Ana menü"><a href="index.html#ogren">Öğren</a><a href="index.html#oyunlar_">Oyun yap</a><a href="pasaport.html" aria-current="page">81 İl</a><a href="kodla.html#yeni">Yeni proje</a><a href="index.html#zeka">Yapay zekâ</a><a href="index.html#ogretmen_">Öğretmenler</a><a href="index.html#kurum">Okullar için</a></nav>
+<a class="gy" id="girl" href="kodla.html#giris">Giriş yap</a><a class="d d1" href="index.html#teklif">Tanıtım isteyin</a>
+<details id="mn"><summary aria-label="Menü"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary><div><a href="index.html">Ana sayfa</a><a href="index.html#ogren">Öğren</a><a href="index.html#oyunlar_">Oyun yap</a><a href="pasaport.html">81 İl</a><a href="kodla.html#yeni">Yeni proje</a><a href="kodla.html#projeler">Projelerim</a><a href="index.html#zeka">Yapay zekâ</a><a href="index.html#ogretmen_">Öğretmenler</a><a href="index.html#kurum">Okullar için</a><a href="index.html#teklif">Tanıtım isteyin</a></div></details></div></header>
+<div id="bil" role="status" hidden><div class="ic"><span></span><button type="button">Tamam</button></div></div>
+<main id="icerik">
+<section class="kap"><div class="ic kap-i">
+ <div><h1>Türkiye Pasaportu</h1>
+  <p class="gir">81 ili kodlayarak dolaş. Her il bir durak: görevlerini bitir, ilin damgasını pasaportuna bas.</p>
+  <div class="ozet"><div class="halka" id="halka"><div><b id="sayi">0</b><small>/ 81 il</small></div></div><div><b id="oz1">Yolculuk başlıyor</b><span id="oz2">Bir ilin görevlerini bitirince o ilin damgası pasaportuna basılır.</span></div></div>
+  <div class="ds"><a class="d d1" id="devam" href="#bolge">Başla</a><a class="d d3" href="#defter">Damga defterim</a></div></div>
+ <div><div class="hrt" id="hrt"><img src="img/pas/harita_turkiye.webp" alt="Türkiye haritası: yedi bölge ayrı renklerde" width="1120" height="840"></div><p class="hrt-n">Haritada bir bölgeye dokun.</p></div>
+</div></section>
+<section class="blg" id="bolge"><div class="ic"><h2>Bölgeler</h2><p class="gir">Her bölgede sana bir usta eşlik eder ve kodlamanın yeni bir konusunu öğretir.</p>
+ <div class="sek" role="tablist" aria-label="Bölgeler" id="sek" style="margin-top:22px"></div><div id="panel"></div></div></section>
+<section class="dft" id="defter"><div class="ic"><h2>Damga defterim</h2><p class="gir">Bitirdiğin her ilin damgası burada renklenir.</p><div class="dft-b" id="dft"></div></div></section>
+</main>
+<div id="kut" hidden></div>
+<footer><div class="ic"><img src="img/logo.webp" alt="CodePars" width="900" height="236" loading="lazy"><a href="kodla.html#yolculuk">Öğren</a><a href="kodla.html#oyunlar">Oyun yap</a><a href="pasaport.html">81 İl</a><a href="kodla.html#yeni">Yeni proje</a><a href="kodla.html#projeler">Projelerim</a><a href="kodla.html#senlik">Rozetlerim</a><a href="index.html#teklif">Teklif alın</a><p class="kim">CodePars’ı <a href="https://ttroboticsedu.com/" target="_blank" rel="noopener">TT Robotics</a> hazırladı.</p></div></footer>
+<script src="js/harita.js?v=45"></script><script src="js/pasveri.js?v=45"></script><script src="js/pasortak.js?v=45"></script><script src="js/pasmarmara.js?v=45"></script><script src="js/pasayar.js?v=45"></script><script src="js/passayfa.js?v=45"></script>
+</body></html>
